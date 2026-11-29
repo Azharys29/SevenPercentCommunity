@@ -150,11 +150,11 @@ def rounded(v, digits=2):
 def quality_history(ticker, income, balance, cashflow, revenue, net_income):
     """Derive annual quality diagnostics from provider statements; never fill missing years."""
     equity = row_year_values(balance, ["Stockholders Equity", "Total Stockholder Equity", "Total Equity Gross Minority Interest"], 6)
-    debt = row_year_values(balance, ["Total Debt", "Long Term Debt And Capital Lease Obligation"], 6)
+    debt = row_year_values(balance, ["Total Debt"], 6)
     if not debt:
         current_debt = row_year_values(balance, ["Current Debt", "Current Debt And Capital Lease Obligation", "Short Long Term Debt"], 6)
         long_debt = row_year_values(balance, ["Long Term Debt", "Long Term Debt And Capital Lease Obligation"], 6)
-        debt = {y: current_debt.get(y, 0) + long_debt.get(y, 0) for y in set(current_debt) | set(long_debt)}
+        debt = {y: current_debt[y] + long_debt[y] for y in set(current_debt) & set(long_debt)}
     cash = row_year_values(balance, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents", "Cash"], 6)
     ocf = row_year_values(cashflow, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], 6)
     capex = row_year_values(cashflow, ["Capital Expenditure", "Capital Expenditures"], 6)
@@ -169,7 +169,7 @@ def quality_history(ticker, income, balance, cashflow, revenue, net_income):
         debt_now, cash_now = debt.get(year), cash.get(year)
         ni, rev = net_income.get(year), revenue.get(year)
         roe = ni / ((eq + prev_eq) / 2) * 100 if ni is not None and eq and prev_eq and (eq + prev_eq) > 0 else None
-        fcf = ocf.get(year) + capex.get(year) if ocf.get(year) is not None and capex.get(year) is not None else None
+        fcf = ocf.get(year) - abs(capex.get(year)) if ocf.get(year) is not None and capex.get(year) is not None else None
         fcf_margin = fcf / rev * 100 if fcf is not None and rev and rev > 0 else None
         debt_equity = debt_now / eq if debt_now is not None and eq and eq > 0 else None
         invested = None
