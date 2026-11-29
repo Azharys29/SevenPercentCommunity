@@ -146,14 +146,61 @@ def rounded(v, digits=2):
     return round(v, digits) if v is not None and math.isfinite(v) else None
 
 
+
+def quality_history(ticker, income, balance, cashflow, revenue, net_income):
+    """Derive annual quality diagnostics from provider statements; never fill missing years."""
+    equity = row_year_values(balance, ["Stockholders Equity", "Total Stockholder Equity", "Total Equity Gross Minority Interest"], 6)
+    debt = row_year_values(balance, ["Total Debt", "Long Term Debt And Capital Lease Obligation"], 6)
+    if not debt:
+        current_debt = row_year_values(balance, ["Current Debt", "Current Debt And Capital Lease Obligation", "Short Long Term Debt"], 6)
+        long_debt = row_year_values(balance, ["Long Term Debt", "Long Term Debt And Capital Lease Obligation"], 6)
+        debt = {y: current_debt.get(y, 0) + long_debt.get(y, 0) for y in set(current_debt) | set(long_debt)}
+    cash = row_year_values(balance, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents", "Cash"], 6)
+    ocf = row_year_values(cashflow, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], 6)
+    capex = row_year_values(cashflow, ["Capital Expenditure", "Capital Expenditures"], 6)
+    ebit = row_year_values(income, ["EBIT", "Operating Income"], 6)
+    pretax = row_year_values(income, ["Pretax Income", "Income Before Tax"], 6)
+    tax = row_year_values(income, ["Tax Provision", "Income Tax Expense"], 6)
+    years = sorted(set(revenue) & set(net_income), reverse=True)[:5]
+    out = []
+    for year in years:
+        prev = year - 1
+        eq, prev_eq = equity.get(year), equity.get(prev)
+        debt_now, cash_now = debt.get(year), cash.get(year)
+        ni, rev = net_income.get(year), revenue.get(year)
+        roe = ni / ((eq + prev_eq) / 2) * 100 if ni is not None and eq and prev_eq and (eq + prev_eq) > 0 else None
+        fcf = ocf.get(year) + capex.get(year) if ocf.get(year) is not None and capex.get(year) is not None else None
+        fcf_margin = fcf / rev * 100 if fcf is not None and rev and rev > 0 else None
+        debt_equity = debt_now / eq if debt_now is not None and eq and eq > 0 else None
+        invested = None
+        if debt_now is not None and eq is not None and cash_now is not None and prev_eq is not None:
+            prev_debt, prev_cash = debt.get(prev), cash.get(prev)
+            if prev_debt is not None and prev_cash is not None:
+                invested = ((debt_now + eq - cash_now) + (prev_debt + prev_eq - prev_cash)) / 2
+        tax_rate = tax.get(year) / pretax.get(year) if tax.get(year) is not None and pretax.get(year) and pretax.get(year) > 0 else 0.22
+        tax_rate = min(0.45, max(0.0, tax_rate))
+        nopat = ebit.get(year) * (1 - tax_rate) if ebit.get(year) is not None else None
+        roic = nopat / invested * 100 if nopat is not None and invested and invested > 0 else None
+        out.append({
+            "year": year, "roe_pct": rounded(roe), "roic_pct": rounded(roic),
+            "debt_to_equity": rounded(debt_equity, 3), "fcf": rounded(fcf, 0),
+            "fcf_margin_pct": rounded(fcf_margin),
+            "positive_fcf": (fcf > 0) if fcf is not None else None,
+            "data_coverage": sum(v is not None for v in (roe, roic, debt_equity, fcf_margin)),
+        })
+    return out
+
 def build_stock(ticker, meta, now_year):
     t = yf.Ticker(ticker + ".JK")
     info = t.info or {}
     annual = t.get_income_stmt(freq="yearly")
+    balance = t.get_balance_sheet(freq="yearly")
+    cashflow = t.get_cashflow(freq="yearly")
     quarterly = t.get_income_stmt(freq="quarterly")
     revenue = row_year_values(annual, ["Total Revenue", "Operating Revenue", "Revenue"], 5)
     net_income = row_year_values(annual, ["Net Income", "Net Income Common Stockholders", "Net Income Continuous Operations"], 5)
     eps = row_year_values(annual, ["Diluted EPS", "Basic EPS", "DilutedEPS", "BasicEPS"], 5)
+    quality_hist = quality_history(ticker, annual, balance, cashflow, revenue, net_income)
     # Normalize issuer reporting currency before combining with IDR dividends/prices.
     financial_currency = str(info.get("financialCurrency") or info.get("financialCurrencyCode") or info.get("currency") or "").upper()
     quote_currency = str(info.get("currency") or "IDR").upper()
@@ -272,7 +319,9 @@ def build_stock(ticker, meta, now_year):
     return {
         "ticker": ticker, "name": str(meta.get("name") or ticker), "sector": str(meta.get("sector") or "Lainnya"),
         "price": rounded(price), "currency": "IDR", "shares_outstanding": rounded(shares, 0),
-        "history": hist, "dividend_payment_pattern_3y": payment_pattern, "npm_avg_3y_pct": rounded(npm_avg), "dpr_avg_3y_pct": rounded(dpr_avg),
+        "history": hist, "quality_history": quality_hist,
+        "quality_data": {"source": "Yahoo Finance annual income statement, balance sheet and cash flow statement", "periods": len(quality_hist), "validation_status": "provider_data_unverified", "validation_url": IDX_URL, "method_note": "ROE uses average equity; ROIC uses NOPAT / average invested capital; FCF = operating cash flow + capital expenditure as reported; debt/equity uses reported total debt. Missing statement rows remain null."},
+        "dividend_payment_pattern_3y": payment_pattern, "npm_avg_3y_pct": rounded(npm_avg), "dpr_avg_3y_pct": rounded(dpr_avg),
         "revenue_estimation_basis": forecast_basis, "revenue_ytd": rounded(ytd_revenue, 0),
         "revenue_estimate_next_fy": rounded(revenue_runrate, 0), "scenarios": scenarios,
         "dividend_consistency": consistency,
@@ -313,7 +362,7 @@ def main():
             errors.append({"ticker": ticker, "error": str(exc)[:160]})
             rows.append({
                 "ticker": ticker, "name": meta["name"], "sector": meta["sector"], "price": None,
-                "history": [], "npm_avg_3y_pct": None, "dpr_avg_3y_pct": None,
+                "history": [], "quality_history": [], "quality_data": {"status": "error", "validation_status": "unavailable"}, "npm_avg_3y_pct": None, "dpr_avg_3y_pct": None,
                 "revenue_estimate_next_fy": None, "scenarios": [], "dividend_consistency": {},
                 "data_quality": {"status": "error", "message": str(exc)[:160], "validation_url": IDX_URL},
             })
