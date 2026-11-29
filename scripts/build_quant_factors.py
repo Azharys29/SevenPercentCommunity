@@ -50,8 +50,8 @@ def value_discount(avg_pe, current_pe):
     return round((avg_pe - current_pe) / avg_pe * 100, 2)
 
 
-def build_rows(momentum, relative, value_gap, display):
-    maps = {}
+def build_rows(momentum, relative, value_gap, display, dividend=None):
+    dividend = dividend or {"stocks": []}\n    maps = {}
     for key, payload in (
         ("momentum", momentum), ("relative", relative),
         ("value", value_gap), ("display", display)
@@ -69,7 +69,7 @@ def build_rows(momentum, relative, value_gap, display):
         m = maps["momentum"].get(ticker, {})
         r = maps["relative"].get(ticker, {})
         v = maps["value"].get(ticker, {})
-        d = maps["display"].get(ticker, {})
+        d = maps["display"].get(ticker, {})\n        div = maps["dividend"].get(ticker, {})
         raw.append({
             "ticker": ticker,
             "name": m.get("name") or r.get("name") or v.get("name") or d.get("name") or ticker,
@@ -91,7 +91,7 @@ def build_rows(momentum, relative, value_gap, display):
             "return_ytd": number(d.get("return_ytd")),
             "momentum_label": m.get("momentum_label"),
             "signal": m.get("signal"),
-            "strength": m.get("strength"),
+            "strength": m.get("strength"),\n            "quality_history": div.get("quality_history") or [],\n            "quality_data": div.get("quality_data") or {},
         })
 
     factor_specs = [
@@ -135,7 +135,7 @@ def build_payload(momentum, relative, value_gap, display):
         "value": sum(x["value_score"] is not None for x in rows),
         "defensive_beta": sum(x["defensive_beta_score"] is not None for x in rows),
         "activity": sum(x["activity_score"] is not None for x in rows),
-        "quality": 0,
+        "quality": sum(x["quality_score"] is not None for x in rows),
     }
     return {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -155,7 +155,7 @@ def build_payload(momentum, relative, value_gap, display):
             "value": "(3Y average P/E - current P/E) / 3Y average P/E; positive means discount to own historical average, not intrinsic undervaluation",
             "defensive_beta": "Inverse cross-sectional beta percentile; beta is market sensitivity, not total volatility",
             "activity": "Price x latest reported volume; single-snapshot traded-value proxy, not average liquidity",
-            "quality": "Unavailable: no consistent audited multi-year ROE/ROIC, leverage and free-cash-flow coverage in current factor inputs",
+            "quality": "Average cross-sectional percentiles of 3-5Y ROE, ROIC, FCF margin, inverse debt/equity and positive-FCF consistency; requires >=3 annual periods and >=3 available metrics. Financials excluded pending bank-specific model. Yahoo statement data is provider-derived and unverified until issuer filings are cross-checked.",
             "composite": "Not calculated: source dates and factor coverage differ; do not interpret missing factors as zero",
         },
         "notes": [
@@ -163,7 +163,7 @@ def build_payload(momentum, relative, value_gap, display):
             "Value score compares current P/E with historical average P/E and does not establish fair value.",
             "Defensive beta score is a relative market-sensitivity proxy, not realized volatility.",
             "Activity score uses one reported volume snapshot and must not be treated as sustained liquidity.",
-            "Quality is intentionally unavailable until a consistent multi-year fundamentals dataset is validated.",
+            "Quality is a provider-data diagnostic, not an audited score; verify annual statements against issuer/IDX filings. Financial-sector issuers are not scored pending a bank/insurer-specific model.",
         ],
         "stocks": rows,
     }
