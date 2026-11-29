@@ -11,7 +11,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"\n      - "portfolio-recipe.html"\n      - "global-nav.js"
+      - "index.html"
+      - "portfolio-recipe.html"
+      - "global-nav.js"
       - "recommendations.html"
       - "admin.html"
       - "ai-insights.html"
@@ -31,7 +33,8 @@ on:
       - "early-signals.html"
       - "signal-intelligence.html"
       - "ou-mean-reversion.html"
-      - "scripts/**"\n      - "data/dividend-intelligence.json"
+      - "scripts/**"
+      - "data/dividend-intelligence.json"
       - "ui.css"
       - "universe.csv"
       - ".github/workflows/update-screener.yml"
@@ -75,7 +78,8 @@ jobs:
 
           if event_name == "push" or (event_name == "workflow_dispatch" and not external):
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write("should_run=true\n")
+                  f.write("should_run=true
+")
               print(f"{event_name} trigger: force build.")
               raise SystemExit(0)
 
@@ -100,15 +104,18 @@ jobs:
               if age_min <= 50:
                   print("Data is fresh; skip duplicate build.")
                   with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                      f.write("should_run=false\\n")
+                      f.write("should_run=false\
+")
               else:
                   print("Data is stale; run the screener build.")
                   with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                      f.write("should_run=true\\n")
+                      f.write("should_run=true\
+")
           except Exception as exc:
               print(f"Freshness check unavailable ({exc}); allowing build.")
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write("should_run=true\\n")
+                  f.write("should_run=true\
+")
           PY
 
   build:
