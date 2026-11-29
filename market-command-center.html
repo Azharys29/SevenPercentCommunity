@@ -94,7 +94,7 @@ function renderFactor(){
 }
 async function load(path){const r=await fetch('./data/'+path+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(path+' · HTTP '+r.status);return r.json()}
 Promise.allSettled([load('market-regime.json'),load('momentum.json'),load('relative-strength.json'),load('sector-rotation.json')]).then(results=>{
- const names=['regime','momentum','relative','rotation'];results.forEach((r,i)=>{if(r.status==='fulfilled')({regime,momentum,relative,rotation}[names[i]]=r.value)});
+ const names=['regime','momentum','relative','rotation'];results.forEach((r,i)=>{if(r.status!=='fulfilled')return;if(i===0)regime=r.value;else if(i===1)momentum=r.value;else if(i===2)relative=r.value;else if(i===3)rotation=r.value});
  if(regime)renderRegime();if(momentum){stocks=momentum.stocks||[];renderParticipation();}if(rotation||relative){renderSectors();renderFactor();}
  const stamps=[regime?.asof,momentum?.asof,relative?.asof,rotation?.asof].filter(Boolean).sort();$('snapshotDate').textContent=stamps.length?'As of '+stamps[stamps.length-1]:'Data belum tersedia';$('snapshotMeta').textContent='Sumber internal SPC · '+[regime,momentum,relative,rotation].filter(Boolean).length+'/4 dataset berhasil dimuat';
  if(!results.some(r=>r.status==='fulfilled'))$('snapshotMeta').innerHTML='<span class="error">Tidak ada dataset yang berhasil dimuat. Cek System Health.</span>';
