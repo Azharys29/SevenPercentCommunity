@@ -62,6 +62,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/generated-fundamentals
+          cp data/dividend-intelligence.json data/quant-factors.json /tmp/generated-fundamentals/
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/generated-fundamentals/dividend-intelligence.json data/dividend-intelligence.json
+          cp /tmp/generated-fundamentals/quant-factors.json data/quant-factors.json
           git add data/dividend-intelligence.json data/quant-factors.json
           git diff --cached --quiet || git commit -m "chore: monthly fundamentals and quality refresh"
           git push origin HEAD:main
