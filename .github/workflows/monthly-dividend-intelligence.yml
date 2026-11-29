@@ -5,11 +5,12 @@ on:
     branches: [main]
     paths:
       - "scripts/build_dividend_intelligence.py"
-      - "scripts/test_dividend_intelligence.py"\n      - "scripts/build_quant_factors.py"\n      - "scripts/test_quant_factors.py"
+      - "scripts/test_dividend_intelligence.py"
+      - "scripts/build_quant_factors.py"
+      - "scripts/test_quant_factors.py"
       - ".github/workflows/monthly-dividend-intelligence.yml"
       - "universe.csv"
   schedule:
-    # Monthly on the 3rd at 04:10 UTC (11:10 WIB).
     - cron: "10 4 3 * *"
   workflow_dispatch:
 
@@ -39,7 +40,11 @@ jobs:
         run: python scripts/test_dividend_intelligence.py
       - name: Build Dividend Intelligence
         run: python scripts/build_dividend_intelligence.py
-      - name: Build Quant Factor snapshot\n        run: python scripts/build_quant_factors.py\n      - name: Test Quant Factor engine\n        run: python scripts/test_quant_factors.py\n      - name: Validate output
+      - name: Build Quant Factor snapshot
+        run: python scripts/build_quant_factors.py
+      - name: Test Quant Factor engine
+        run: python scripts/test_quant_factors.py
+      - name: Validate output
         run: |
           python - <<'PY'
           import json
@@ -49,12 +54,14 @@ jobs:
           assert d.get("universe") == "KOMPAS100"
           assert isinstance(d.get("stocks"), list) and len(d["stocks"]) >= 50, "Universe output unexpectedly small; refusing to publish"
           assert all("ticker" in x for x in d["stocks"])
-          print(f"Validated {len(d['stocks'])} stocks; {d.get('valid_price_count')} prices")
+          q = json.loads(Path("data/quant-factors.json").read_text(encoding="utf-8"))
+          assert q.get("universe") == "KOMPAS100"
+          print(f"Validated {len(d['stocks'])} dividend rows; Quality scored for {q.get('factor_coverage', {}).get('quality', 0)} stocks")
           PY
-      - name: Commit Dividend Intelligence only
+      - name: Commit Dividend Intelligence and Quant Factors
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/dividend-intelligence.json data/quant-factors.json
-          git diff --cached --quiet || git commit -m "chore: monthly Dividend Intelligence refresh"
+          git diff --cached --quiet || git commit -m "chore: monthly fundamentals and quality refresh"
           git push origin HEAD:main
