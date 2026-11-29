@@ -177,9 +177,9 @@ def quality_history(ticker, income, balance, cashflow, revenue, net_income):
             prev_debt, prev_cash = debt.get(prev), cash.get(prev)
             if prev_debt is not None and prev_cash is not None:
                 invested = ((debt_now + eq - cash_now) + (prev_debt + prev_eq - prev_cash)) / 2
-        tax_rate = tax.get(year) / pretax.get(year) if tax.get(year) is not None and pretax.get(year) and pretax.get(year) > 0 else 0.22
-        tax_rate = min(0.45, max(0.0, tax_rate))
-        nopat = ebit.get(year) * (1 - tax_rate) if ebit.get(year) is not None else None
+        tax_rate = tax.get(year) / pretax.get(year) if tax.get(year) is not None and pretax.get(year) and pretax.get(year) > 0 else None
+        tax_rate = min(0.45, max(0.0, tax_rate)) if tax_rate is not None else None
+        nopat = ebit.get(year) * (1 - tax_rate) if ebit.get(year) is not None and tax_rate is not None else None
         roic = nopat / invested * 100 if nopat is not None and invested and invested > 0 else None
         out.append({
             "year": year, "roe_pct": rounded(roe), "roic_pct": rounded(roic),
