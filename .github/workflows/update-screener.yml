@@ -78,8 +78,7 @@ jobs:
 
           if event_name == "push" or (event_name == "workflow_dispatch" and not external):
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write("should_run=true
-")
+                  f.write("should_run=true" + chr(10))
               print(f"{event_name} trigger: force build.")
               raise SystemExit(0)
 
@@ -104,18 +103,15 @@ jobs:
               if age_min <= 50:
                   print("Data is fresh; skip duplicate build.")
                   with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                      f.write("should_run=false\
-")
+                      f.write("should_run=false" + chr(10))
               else:
                   print("Data is stale; run the screener build.")
                   with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                      f.write("should_run=true\
-")
+                      f.write("should_run=true" + chr(10))
           except Exception as exc:
               print(f"Freshness check unavailable ({exc}); allowing build.")
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                  f.write("should_run=true\
-")
+                  f.write("should_run=true" + chr(10))
           PY
 
   build:
