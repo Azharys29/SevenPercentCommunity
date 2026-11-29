@@ -26,7 +26,7 @@ def test_quality_is_not_fabricated():
     p = {"asof": "2026-11-27", "stocks": [
         {"ticker": "AAA", "name": "AAA", "sector": "Test", "momentum_score": 70, "momentum_label": "Strong"}
     ]}
-    rows = module.build_rows(p, p, p, p)
+    rows = module.build_rows(p, p, p, p, {"stocks": []})
     assert rows[0]["quality_score"] is None
     assert rows[0]["factor_coverage"] == 1
 
