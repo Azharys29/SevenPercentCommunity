@@ -31,7 +31,7 @@ on:
       - "early-signals.html"
       - "signal-intelligence.html"
       - "ou-mean-reversion.html"
-      - "scripts/**"
+      - "scripts/**"\n      - "data/dividend-intelligence.json"
       - "ui.css"
       - "universe.csv"
       - ".github/workflows/update-screener.yml"
