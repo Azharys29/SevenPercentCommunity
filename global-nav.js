@@ -1,7 +1,8 @@
 (()=>{'use strict';
 const groups=[
 {title:'Overview & Intelligence',items:[
-['Market Overview','index.html','Ringkasan terminal dan akses seluruh modul'],
+['Market Command Center','market-command-center.html','Ringkasan pasar, sektor, dan peluang kuantitatif'],
+['Market Overview','index.html','Screener saham dan akses seluruh modul'],
 ['Equity Intelligence Graph','equity-intelligence-graph.html','Transmisi ekonomi, valuasi, dan tesis'],
 ['Catalyst Transmission Map','catalyst-transmission-map.html','Peta transmisi katalis, bukti, dan kontra-bukti'],
 ['Investment Decision Engine','investment-decision-engine.html','Tesis, valuasi, katalis, dan risiko'],
