@@ -106,7 +106,11 @@ body{padding-left:218px!important;box-sizing:border-box}
   #spcNavList{min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
 }
 @media(min-width:1001px){#spcSideNav{display:flex!important;visibility:visible!important;pointer-events:auto!important}}
-\nbody{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important}\nbutton,input,select,textarea{font-family:Inter,system-ui,sans-serif}\n.spcNavGroupTitle,.spcSideGroupTitle,.spcNavBrand,.spcSideBrand{font-family:'IBM Plex Mono',ui-monospace,monospace}\nbody.spcNavOpen{overflow:hidden}
+
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important}
+button,input,select,textarea{font-family:Inter,system-ui,sans-serif}
+.spcNavGroupTitle,.spcSideGroupTitle,.spcNavBrand,.spcSideBrand{font-family:'IBM Plex Mono',ui-monospace,monospace}
+body.spcNavOpen{overflow:hidden}
 .menu-wrap,details.menu{display:none!important}
 `;document.head.appendChild(style);
 const btn=document.createElement('button');btn.id='spcNavButton';btn.type='button';btn.setAttribute('aria-label','Buka semua menu terminal');btn.innerHTML='<span class="spcHamb">☰</span><span>Semua Menu</span>';document.body.appendChild(btn);
