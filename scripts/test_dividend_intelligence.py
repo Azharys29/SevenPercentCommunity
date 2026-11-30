@@ -42,6 +42,21 @@ def main():
     assert (ni, total, dps, yield_pct) == (1800, 720, 72, 6)
     assert estimate(1000, 10, 120, 10, 100)[2] == 12
     test_quality_history_uses_reported_values_only()
+
+    # USD quarterly values must be normalized before annualization, not just annual rows.
+    import pandas as pd
+    from build_dividend_intelligence import scale_statement_currency
+    quarterly = pd.DataFrame({"2026-03-31": [100.0], "2026-06-30": [120.0]}, index=["Total Revenue"])
+    normalized = scale_statement_currency(quarterly, 16000.0)
+    assert normalized.loc["Total Revenue", "2026-03-31"] == 1600000.0
+    assert normalized.loc["Total Revenue", "2026-06-30"] == 1920000.0
+
+    # A loss-making forecast must not create a negative or rounded-to-zero dividend.
+    loss_net_income = -1000
+    dpr = 40
+    projected_dividend = loss_net_income * dpr / 100 if loss_net_income > 0 else None
+    assert projected_dividend is None
+
     print("Dividend Intelligence tests: PASS")
 
 

@@ -48,6 +48,13 @@ def num(v):
         return None
 
 
+def scale_statement_currency(frame, factor):
+    """Scale all numeric statement rows into IDR; preserve empty frames unchanged."""
+    if frame is None or getattr(frame, "empty", True) or factor is None:
+        return frame
+    return frame.apply(pd.to_numeric, errors="coerce") * float(factor)
+
+
 def find_row(frame, names):
     if frame is None or frame.empty:
         return None
@@ -193,22 +200,27 @@ def quality_history(ticker, income, balance, cashflow, revenue, net_income):
 def build_stock(ticker, meta, now_year):
     t = yf.Ticker(ticker + ".JK")
     info = t.info or {}
+    # Never assume financial-statement currency equals quote currency: several IDX
+    # issuers trade in IDR while presenting consolidated statements in USD.
+    financial_currency = str(info.get("financialCurrency") or info.get("financialCurrencyCode") or "").strip().upper()
+    quote_currency = str(info.get("currency") or "IDR").strip().upper()
+    reporting_fx_to_idr = fx_to_idr(financial_currency)
     annual = t.get_income_stmt(freq="yearly")
     balance = t.get_balance_sheet(freq="yearly")
     cashflow = t.get_cashflow(freq="yearly")
     quarterly = t.get_income_stmt(freq="quarterly")
+    # Normalize every statement, including quarterly revenue, before calculating
+    # annualized run-rate and quality ratios. Previously quarterly USD revenue was
+    # mixed with IDR annual statements, shrinking scenario DPS/yield by ~FX factor.
+    if reporting_fx_to_idr is not None:
+        annual = scale_statement_currency(annual, reporting_fx_to_idr)
+        balance = scale_statement_currency(balance, reporting_fx_to_idr)
+        cashflow = scale_statement_currency(cashflow, reporting_fx_to_idr)
+        quarterly = scale_statement_currency(quarterly, reporting_fx_to_idr)
     revenue = row_year_values(annual, ["Total Revenue", "Operating Revenue", "Revenue"], 5)
     net_income = row_year_values(annual, ["Net Income", "Net Income Common Stockholders", "Net Income Continuous Operations"], 5)
     eps = row_year_values(annual, ["Diluted EPS", "Basic EPS", "DilutedEPS", "BasicEPS"], 5)
     quality_hist = quality_history(ticker, annual, balance, cashflow, revenue, net_income)
-    # Normalize issuer reporting currency before combining with IDR dividends/prices.
-    financial_currency = str(info.get("financialCurrency") or info.get("financialCurrencyCode") or info.get("currency") or "").upper()
-    quote_currency = str(info.get("currency") or "IDR").upper()
-    reporting_fx_to_idr = fx_to_idr(financial_currency)
-    if reporting_fx_to_idr is not None:
-        revenue = {y: v * reporting_fx_to_idr for y, v in revenue.items()}
-        net_income = {y: v * reporting_fx_to_idr for y, v in net_income.items()}
-        eps = {y: v * reporting_fx_to_idr for y, v in eps.items()}
     dividend_series = t.dividends
     divs = series_year_sums(dividend_series)
     payment_pattern = dividend_payment_pattern(dividend_series, now_year, 3)
@@ -293,7 +305,8 @@ def build_stock(ticker, meta, now_year):
         npm = npm_avg * npm_mult if npm_avg is not None else None
         dpr = min(100.0, dpr_avg * dpr_mult) if dpr_avg is not None else None
         net_est = revenue_runrate * npm / 100 if reporting_fx_to_idr is not None and revenue_runrate is not None and npm is not None else None
-        total_dividend = net_est * dpr / 100 if net_est is not None and dpr is not None else None
+        # Do not forecast a cash dividend from a loss-making scenario.
+        total_dividend = net_est * dpr / 100 if net_est is not None and net_est > 0 and dpr is not None else None
         dps_est = total_dividend / shares if total_dividend is not None and shares and shares > 0 else None
         yield_est = dps_est / price * 100 if dps_est is not None and price and price > 0 else None
         # Extremely high modeled yields usually indicate faulty share count or source data.
@@ -376,7 +389,7 @@ def main():
         "error_count": len(errors), "errors": errors, "stocks": rows,
         "methodology": {
             "revenue_estimate": "Current-year reported quarterly revenue annualized by reported months; fallback to latest annual revenue when YTD data unavailable.",
-            "currency_normalization": "Financial statement revenue, net income and EPS are converted from issuer reporting currency to IDR before combining with IDR dividend-per-share and market-price data. Unsupported/unknown currencies keep DPR and scenario estimates unavailable.",
+            "currency_normalization": "All numeric annual, quarterly, balance-sheet and cash-flow statement rows are converted from the explicitly reported financialCurrency to IDR before combining with IDR dividends and prices. Quote currency is never used as a substitute for missing financial-statement currency; unknown currencies remain unavailable.",
             "dividend_estimate": "Estimated IDR revenue × scenario NPM × scenario DPR ÷ shares outstanding; estimated yield = IDR DPS ÷ latest IDR price.",
             "payment_pattern": "Actual historical dividend payment dates from Yahoo Finance over three years; months are historical windows, not guaranteed future payment dates. Multiple payments in a year are flagged as a possible interim/instalment pattern and must be verified against official IDX/KSEI/issuer announcements.",
             "scenario_factors": {"Conservative": {"npm": 0.85, "dpr": 0.8}, "Base": {"npm": 1.0, "dpr": 1.0}, "Optimistic": {"npm": 1.1, "dpr": 1.1}},
