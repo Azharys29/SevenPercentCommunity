@@ -119,9 +119,6 @@ jobs:
     if: needs.preflight.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -229,9 +226,6 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: "."
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
       - name: Summary
         run: |
           python - <<'PY'
@@ -248,3 +242,19 @@ jobs:
           print(f"Catalysts: {cc['event_count']} events, {cc['window_start']} to {cc['window_end']}")
           print("Value Gap: retained from monthly snapshot; see data/value-gap.json")
           PY
+
+  # Deploy in a separate job so the Pages artifact is fully registered
+  # before actions/deploy-pages queries GitHub's artifact API.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
