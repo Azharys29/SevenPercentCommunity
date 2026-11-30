@@ -80,7 +80,7 @@ jobs:
 
           def write(key, value):
               with open(output, "a") as f:
-                  f.write(f"{key}={str(value).lower()}\\n")
+                  f.write(f"{key}={str(value).lower()}\n")
 
           if event_name == "push" or (event_name == "workflow_dispatch" and not external):
               write("should_run", True)
