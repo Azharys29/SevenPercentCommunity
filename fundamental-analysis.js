@@ -12,7 +12,7 @@
   let r=s.reports?.annual||{},a=r.income||[],b=r.balance||[],c=r.cashflow||[];
   let ys=[...new Set([...a,...b,...c].map(x=>Number(x.fiscal_year||String(x.period_end||'').slice(0,4))).filter(Boolean))].sort((x,y)=>x-y);
   return ys.map(y=>{
-   let get=z=>z.filter(x=>Number(x.fiscal_year||String(x.period_end||'').slice(0,4))===y).sort((x,y)=>String(y.period_end).localeCompare(String(x.period_end)))[0]?.metrics||{};
+   let get=z=>z.filter(x=>Number(x.fiscal_year||String(x.period_end||'').slice(0,4))===y).sort((p,q)=>String(q.period_end).localeCompare(String(p.period_end)))[0]?.metrics||{};
    let i=get(a),q=get(b),f=get(c),rev=N(i.revenue),ni=N(i.net_income),cfo=N(f.operating_cash_flow),cap=N(f.capital_expenditure),debt=N(q.total_debt),cash=N(q.cash),eq=N(q.equity),assets=N(q.total_assets),fcf=cfo==null||cap==null?null:cfo+(cap<0?cap:-cap);
    return {year:y,revenue:rev,ni:ni,gross:D(N(i.gross_profit),rev)==null?null:D(N(i.gross_profit),rev)*100,op:D(N(i.operating_income),rev)==null?null:D(N(i.operating_income),rev)*100,npm:D(ni,rev)==null?null:D(ni,rev)*100,cfo:cfo,fcf:fcf,fcfm:D(fcf,rev)*100,conversion:ni>0&&cfo!=null?cfo/ni*100:null,accrual:ni!=null&&cfo!=null&&assets?(ni-cfo)/assets*100:null,receivables:N(q.receivables),inventory:N(q.inventory),debt:debt,cash:cash,equity:eq,netdebt:debt==null||cash==null?null:debt-cash,ndeq:debt==null||cash==null||!eq?null:(debt-cash)/eq,current:D(N(q.current_assets),N(q.current_liabilities)),coverage:N(i.ebit??i.operating_income)!=null&&N(i.interest_expense)!=null&&N(i.interest_expense)!==0?N(i.ebit??i.operating_income)/Math.abs(N(i.interest_expense)):null};
   });
