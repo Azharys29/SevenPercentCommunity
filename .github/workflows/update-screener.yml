@@ -60,6 +60,7 @@ jobs:
     outputs:
       should_run: ${{ steps.freshness.outputs.should_run }}
       dividend_should_run: ${{ steps.freshness.outputs.dividend_should_run }}
+      financial_should_run: ${{ steps.freshness.outputs.financial_should_run }}
     steps:
       - name: Check existing data freshness
         id: freshness
@@ -86,7 +87,8 @@ jobs:
           if event_name == "push" or (event_name == "workflow_dispatch" and not external):
               write("should_run", True)
               write("dividend_should_run", True)
-              print(f"{event_name} trigger: force screener and Dividend Intelligence build.")
+              write("financial_should_run", True)
+              print(f"{event_name} trigger: force screener and fundamental data build.")
               raise SystemExit(0)
 
           def fetch_json(filename):
@@ -105,20 +107,26 @@ jobs:
           try:
               momentum_age = age_minutes(fetch_json("momentum.json"))
               dividend_age = age_minutes(fetch_json("dividend-intelligence.json"))
+              financial_age = age_minutes(fetch_json("financial-statements.json"))
               dividend_stale = dividend_age > 24 * 60
+              financial_stale = financial_age > 7 * 24 * 60
               screener_stale = momentum_age > 50
-              should_run = screener_stale or dividend_stale
+              should_run = screener_stale or dividend_stale or financial_stale
               print(f"Momentum age: {momentum_age:.1f} minutes")
               print(f"Dividend Intelligence age: {dividend_age:.1f} minutes")
+              print(f"Financial Statements age: {financial_age:.1f} minutes")
               print(f"Dividend rebuild required: {dividend_stale}")
+              print(f"Financial Statements rebuild required: {financial_stale}")
               write("should_run", should_run)
               write("dividend_should_run", dividend_stale)
+              write("financial_should_run", financial_stale)
               if not should_run:
                   print("All data is fresh; skip duplicate build.")
           except Exception as exc:
               print(f"Freshness check unavailable ({exc}); allowing full refresh.")
               write("should_run", True)
               write("dividend_should_run", True)
+              write("financial_should_run", True)
           PY
 
   build:
@@ -163,7 +171,7 @@ jobs:
         if: needs.preflight.outputs.dividend_should_run == 'true'
         run: python scripts/build_dividend_intelligence.py
       - name: Build Financial Statement Intelligence
-        if: needs.preflight.outputs.dividend_should_run == 'true'
+        if: needs.preflight.outputs.financial_should_run == 'true'
         run: python scripts/build_financial_statements.py
       - name: Build HMM Market Regime
         run: python scripts/build_market_regime.py
