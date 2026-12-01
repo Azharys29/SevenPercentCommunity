@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "fundamental.html"
       - "portfolio-recipe.html"
       - "global-nav.js"
       - "recommendations.html"
@@ -138,6 +139,8 @@ jobs:
           pip install "yfinance>=0.2.50,<1" "pandas>=2.2,<3" "numpy>=1.26,<3" "hmmlearn>=0.3.3,<1"
       - name: Test Dividend Intelligence
         run: python scripts/test_dividend_intelligence.py
+      - name: Test Financial Statement Intelligence
+        run: python scripts/test_financial_statements.py
       - name: Test signal engine
         run: python scripts/test_signal_transitions.py
       - name: Test Market Intelligence rules
@@ -159,6 +162,9 @@ jobs:
       - name: Build Dividend Intelligence
         if: needs.preflight.outputs.dividend_should_run == 'true'
         run: python scripts/build_dividend_intelligence.py
+      - name: Build Financial Statement Intelligence
+        if: needs.preflight.outputs.dividend_should_run == 'true'
+        run: python scripts/build_financial_statements.py
       - name: Build HMM Market Regime
         run: python scripts/build_market_regime.py
       - name: Build technical signals
@@ -204,7 +210,7 @@ jobs:
 
           # Keep freshly generated files safe while synchronizing with a newer main.
           mkdir -p /tmp/generated-data
-          cp data/screener.json data/signals.json data/signal-history.json data/market-intelligence.json data/sector-rotation.json data/backtest.json data/backtest-all.json data/relative-strength.json data/momentum.json data/catalysts.json data/display.json data/signal-intelligence.json data/technical-journal.json data/early-signals.json data/market-regime.json data/quant-factors.json data/dividend-intelligence.json /tmp/generated-data/
+          cp data/screener.json data/signals.json data/signal-history.json data/market-intelligence.json data/sector-rotation.json data/backtest.json data/backtest-all.json data/relative-strength.json data/momentum.json data/catalysts.json data/display.json data/signal-intelligence.json data/technical-journal.json data/early-signals.json data/market-regime.json data/quant-factors.json data/dividend-intelligence.json data/financial-statements.json /tmp/generated-data/
 
           git fetch origin main
           git reset --hard origin/main
@@ -226,8 +232,9 @@ jobs:
           cp /tmp/generated-data/market-regime.json data/market-regime.json
           cp /tmp/generated-data/quant-factors.json data/quant-factors.json
           cp /tmp/generated-data/dividend-intelligence.json data/dividend-intelligence.json
+          cp /tmp/generated-data/financial-statements.json data/financial-statements.json
 
-          git add data/screener.json data/signals.json data/signal-history.json data/market-intelligence.json data/sector-rotation.json data/backtest.json data/backtest-all.json data/relative-strength.json data/momentum.json data/catalysts.json data/display.json data/signal-intelligence.json data/technical-journal.json data/early-signals.json data/market-regime.json data/quant-factors.json data/dividend-intelligence.json
+          git add data/screener.json data/signals.json data/signal-history.json data/market-intelligence.json data/sector-rotation.json data/backtest.json data/backtest-all.json data/relative-strength.json data/momentum.json data/catalysts.json data/display.json data/signal-intelligence.json data/technical-journal.json data/early-signals.json data/market-regime.json data/quant-factors.json data/dividend-intelligence.json data/financial-statements.json
           git diff --cached --quiet || git commit -m "chore: update screener, signals and market intelligence"
           git push origin HEAD:main
       - name: Apply Quant Research Terminal UI
