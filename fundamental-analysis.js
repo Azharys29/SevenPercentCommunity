@@ -14,7 +14,7 @@
   return ys.map(y=>{
    let get=z=>z.filter(x=>Number(x.fiscal_year||String(x.period_end||'').slice(0,4))===y).sort((x,y)=>String(y.period_end).localeCompare(String(x.period_end)))[0]?.metrics||{};
    let i=get(a),q=get(b),f=get(c),rev=N(i.revenue),ni=N(i.net_income),cfo=N(f.operating_cash_flow),cap=N(f.capital_expenditure),debt=N(q.total_debt),cash=N(q.cash),eq=N(q.equity),assets=N(q.total_assets),fcf=cfo==null||cap==null?null:cfo+(cap<0?cap:-cap);
-   return {year:y,revenue:rev,ni:ni,gross:D(N(i.gross_profit),rev)*100,op:D(N(i.operating_income),rev)*100,npm:D(ni,rev)*100,cfo:cfo,fcf:fcf,fcfm:D(fcf,rev)*100,conversion:ni>0&&cfo!=null?cfo/ni*100:null,accrual:ni!=null&&cfo!=null&&assets?(ni-cfo)/assets*100:null,receivables:N(q.receivables),inventory:N(q.inventory),debt:debt,cash:cash,equity:eq,netdebt:debt==null||cash==null?null:debt-cash,ndeq:debt==null||cash==null||!eq?null:(debt-cash)/eq,current:D(N(q.current_assets),N(q.current_liabilities)),coverage:N(i.ebit??i.operating_income)!=null&&N(i.interest_expense)!=null&&N(i.interest_expense)!==0?N(i.ebit??i.operating_income)/Math.abs(N(i.interest_expense)):null};
+   return {year:y,revenue:rev,ni:ni,gross:D(N(i.gross_profit),rev)==null?null:D(N(i.gross_profit),rev)*100,op:D(N(i.operating_income),rev)==null?null:D(N(i.operating_income),rev)*100,npm:D(ni,rev)==null?null:D(ni,rev)*100,cfo:cfo,fcf:fcf,fcfm:D(fcf,rev)*100,conversion:ni>0&&cfo!=null?cfo/ni*100:null,accrual:ni!=null&&cfo!=null&&assets?(ni-cfo)/assets*100:null,receivables:N(q.receivables),inventory:N(q.inventory),debt:debt,cash:cash,equity:eq,netdebt:debt==null||cash==null?null:debt-cash,ndeq:debt==null||cash==null||!eq?null:(debt-cash)/eq,current:D(N(q.current_assets),N(q.current_liabilities)),coverage:N(i.ebit??i.operating_income)!=null&&N(i.interest_expense)!=null&&N(i.interest_expense)!==0?N(i.ebit??i.operating_income)/Math.abs(N(i.interest_expense)):null};
   });
  }
  function card(label,v,b,unit,lower){
@@ -28,12 +28,12 @@
   return '<div class="fa-row"><span>'+label+'</span><div><i style="width:'+Math.max(3,Math.min(100,Math.abs(v)/(Math.max(Math.abs(v),Math.abs(b||0),1))*100))+'%;background:'+col+'"></i></div><b>'+(unit==='x'?F(v,2)+'x':P(v))+'</b></div>';
  }
  function render(){
-  let host=document.getElementById('fundamentalAnalysis'),all=window.statementStocks||[],s=all.find(x=>x.ticker===window.selected);
+  let host=document.getElementById('fundamentalAnalysis'),all=typeof statementStocks!=='undefined'?statementStocks:[],ticker=typeof selected!=='undefined'?selected:'',s=all.find(x=>x.ticker===ticker);
   if(!host)return;if(!s){host.innerHTML='<div class="fa-note">Statement data ticker ini belum tersedia.</div>';return}
   let r=rows(s),z=r[r.length-1],old=r.slice(0,-1).slice(-3),financial=FIN(s.sector);
   if(!z){host.innerHTML='<div class="fa-note">Belum ada laporan tahunan yang dapat dianalisis.</div>';return}
   let avg=k=>M(old.map(x=>x[k])),prev=r[r.length-2],growth=prev&&prev.revenue>0&&z.revenue!=null?(z.revenue/prev.revenue-1)*100:null,arGrowth=prev&&prev.receivables>0&&z.receivables!=null?(z.receivables/prev.receivables-1)*100:null,invGrowth=prev&&prev.inventory>0&&z.inventory!=null?(z.inventory/prev.inventory-1)*100:null;
-  let peers=all.filter(x=>x.sector===s.sector).map(x=>rows(x).slice(-1)[0]).filter(Boolean),peerN=peers.length,peer=k=>peerN>=5?MED(peers.map(x=>x[k])):null;
+  let peers=all.filter(x=>x.ticker!==s.ticker&&x.sector===s.sector).map(x=>rows(x).slice(-1)[0]).filter(Boolean),peerN=peers.length,peer=k=>peerN>=5?MED(peers.map(x=>x[k])):null;
   let warnings=[];
   if(z.conversion!=null&&z.conversion<80)warnings.push('Konversi laba ke kas operasi di bawah 80%; periksa piutang, persediaan, dan pos non-kas.');
   if(z.accrual!=null&&z.accrual>5)warnings.push('Accrual proxy positif relatif tinggi; laba akuntansi melampaui arus kas operasi. Ini sinyal pemeriksaan, bukan bukti manipulasi.');
