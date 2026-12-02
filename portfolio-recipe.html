@@ -31,12 +31,45 @@ html[data-spc-theme=light] th{background:#e8eff8}
 <section class="panel" style="margin-top:14px"><h2>Portfolio review</h2><div id="review" class="empty">Menunggu data…</div><div id="portfolioTable"></div></section>
 <div class="disclaimer">Catatan risiko: portfolio recipe adalah alat bantu riset, bukan nasihat investasi personal atau jaminan hasil. Harga, fundamental, dividen, dan berita dapat berubah. Periksa laporan keuangan emiten/BEI, likuiditas, valuasi, aksi korporasi, serta trading plan sebelum transaksi. Slot taktis memerlukan invalidation/stop-loss yang ditentukan sebelum entry.</div>
 <div class="status" id="sources"></div>
+<section class="panel" id="livePortfolio" style="margin-top:18px">
+<div class="eyebrow">PERSONAL PORTFOLIO TRACKER</div><h2 style="font-size:20px;margin:7px 0 5px">Live Portfolio & Rebalancing Journal</h2>
+<p class="lead">Catat transaksi aktual, pantau nilai posisi dan PnL, serta tinjau pergantian konstituen sesuai mandat masing-masing. Catatan tersimpan lokal di browser ini.</p>
+<div class="perf-controls">
+ <div class="field"><label for="trackerInitialCapital">Modal awal portfolio (IDR)</label><input id="trackerInitialCapital" type="number" min="0" step="100000" value="100000000"></div>
+ <div class="field"><label for="trackerStartDate">Tanggal mulai tracking</label><input id="trackerStartDate" type="date"></div>
+ <div class="field"><label for="trackerMode">Status tracking</label><select id="trackerMode"><option value="off">Belum dimulai</option><option value="on">Aktif</option></select></div>
+</div>
+<div class="actions"><button class="btn primary" id="trackerStart">Mulai / Perbarui modal awal</button><button class="btn" id="trackerSnapshot">Simpan snapshot bulanan</button><button class="btn" id="trackerExport">Export jurnal CSV</button><button class="btn" id="trackerReset">Reset data lokal</button></div>
+<div id="trackerKpis" class="perf-kpis"><div class="empty">Aktifkan tracking untuk mulai mencatat portfolio.</div></div>
+<div class="perf-note">Penyimpanan privat: transaksi dan snapshot disimpan di localStorage browser/perangkat ini, bukan dikirim ke server SPC. Simpan backup CSV secara berkala. Harga pasar mengikuti snapshot SPC terbaru; transaksi wajib menggunakan harga eksekusi aktual Anda.</div>
+<h3 style="font-size:15px;margin:18px 0 8px">Catat transaksi aktual</h3>
+<div class="perf-controls">
+ <div class="field"><label for="txType">Jenis transaksi</label><select id="txType"><option value="BUY">BUY · Beli</option><option value="SELL">SELL · Jual</option><option value="DIVIDEND">DIVIDEND · Dividen diterima</option></select></div>
+ <div class="field"><label for="txTicker">Ticker</label><input id="txTicker" type="text" maxlength="8" placeholder="Contoh: BBCA"></div>
+ <div class="field"><label for="txRole">Mandat portfolio</label><select id="txRole"><option value="anchor">Anchor Longterm</option><option value="dividend">Dividend Anchor</option><option value="growth">Midterm</option><option value="tacticalA">Shortterm A</option><option value="tacticalB">Shortterm B</option></select></div>
+ <div class="field"><label for="txQty">Jumlah saham (lembar)</label><input id="txQty" type="number" min="1" step="1" placeholder="100"></div>
+ <div class="field"><label for="txPrice">Harga eksekusi (IDR)</label><input id="txPrice" type="number" min="0" step="1" placeholder="Harga per lembar"></div>
+ <div class="field"><label for="txFee">Fee transaksi (IDR)</label><input id="txFee" type="number" min="0" step="1" value="0"></div>
+ <div class="field"><label for="txDate">Tanggal eksekusi</label><input id="txDate" type="date"></div>
+ <div class="field"><label for="txDividend">Nominal dividen bersih (IDR) · khusus DIVIDEND</label><input id="txDividend" type="number" min="0" step="1" placeholder="Nominal diterima"></div>
+</div>
+<div class="actions"><button class="btn primary" id="trackerAddTx">Simpan transaksi</button><span class="status" id="trackerTxStatus">Catat BUY/SELL berdasarkan fill aktual, bukan harga indikatif.</span></div>
+<h3 style="font-size:15px;margin:20px 0 8px">Rebalancing monitor</h3>
+<p class="status">Longterm: bulanan · Midterm: setiap 14 hari · Shortterm: evaluasi teknikal setiap hari perdagangan. Sistem menampilkan kandidat pergantian; transaksi tidak dieksekusi otomatis.</p>
+<div id="rebalancePanel"><div class="empty">Belum ada portfolio yang aktif.</div></div>
+<h3 style="font-size:15px;margin:20px 0 8px">Monthly PnL & equity snapshots</h3>
+<div id="monthlyPnl"><div class="empty">Snapshot bulanan akan muncul setelah disimpan.</div></div>
+<h3 style="font-size:15px;margin:20px 0 8px">Open positions</h3>
+<div id="trackerPositions"><div class="empty">Belum ada posisi.</div></div>
+<h3 style="font-size:15px;margin:20px 0 8px">Transaction & rebalance history</h3>
+<div id="trackerHistory"><div class="empty">Belum ada transaksi.</div></div>
+</section>
 <section class="panel" id="performanceLab" style="margin-top:18px"><div class="eyebrow">HISTORICAL PERFORMANCE CHECK</div><h2 style="font-size:20px;margin:7px 0 5px">Portfolio Performance Test</h2><p class="lead">Uji gambaran historis untuk lima saham terpilih menggunakan rekam transaksi/backtest SPC. Hasil dihitung dari sampel setup yang tersedia per ticker, lalu dibobotkan dengan alokasi role saat ini.</p><div class="perf-controls"><div class="field"><label for="perfSetup">Historical setup</label><select id="perfSetup"><option value="TECHNICAL TRADE JOURNAL">Technical Trade Journal</option><option value="EARLY PULLBACK">Early Pullback</option><option value="EARLY BREAKOUT">Early Breakout</option><option value="TECHNICAL SIGNAL">Technical Signal (fixed horizon)</option></select></div><div class="field"><label for="perfHorizon">Holding horizon (khusus Technical Signal)</label><select id="perfHorizon"><option value="5">5 trading days</option><option value="10" selected>10 trading days</option><option value="20">20 trading days</option></select></div><div class="field"><label for="perfCapital">Simulated capital (IDR)</label><input id="perfCapital" type="number" min="0" step="100000" value="100000000"></div></div><div id="performanceResult"><div class="empty">Pilih lima saham dan jalankan racik ulang untuk melihat hasil historis.</div></div><div class="perf-note"><b>Interpretasi penting:</b> ini adalah weighted historical signal-study proxy, bukan full portfolio backtest atau equity curve. Rekam historis yang tersedia tidak menyinkronkan tanggal entry/exit semua saham menjadi satu portofolio; angka gabungan adalah rata-rata return per saham yang dibobotkan, bukan return investasi aktual. Sampel terbatas pada event yang tersimpan di data backtest. Hasil gross, belum memperhitungkan fee, pajak, slippage, spread, market impact, survivorship bias, atau perubahan bobot selama periode pengujian.</div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('id-ID',{maximumFractionDigits:2}), money=n=>n==null||!Number.isFinite(Number(n))?'—':'Rp '+Number(n).toLocaleString('id-ID',{maximumFractionDigits:0});
-const files=['quant-factors.json','dividend-intelligence.json','momentum.json','market-intelligence.json','catalysts.json','market-regime.json','backtest-all.json'];
-let data={},recipes=[],selected=[],rows=[];
+const files=['quant-factors.json','dividend-intelligence.json','momentum.json','market-intelligence.json','catalysts.json','market-regime.json','backtest-all.json','technical-journal.json','signals.json'];
+let data={},recipes=[],selected=[],rows=[];const TRACKER_KEY='spc_portfolio_tracker_v1';let tracker={active:false,initialCapital:0,startDate:'',transactions:[],snapshots:[],reviews:[],rebalanceLog:[]};
 async function load(){const results=await Promise.allSettled(files.map(f=>fetch('./data/'+f+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(f+' '+r.status);return r.json()})));results.forEach((r,i)=>{if(r.status==='fulfilled')data[files[i]]=r.value});const q=data['quant-factors.json'],m=data['momentum.json'];if(!q||!m)throw Error('Quant Factors atau Momentum tidak tersedia. Periksa System Health.');const dates=[q.generated,m.generated,data['dividend-intelligence.json']?.generated,data['market-intelligence.json']?.generated].filter(Boolean).map(x=>x.slice(0,10)).sort();$('asof').textContent=dates.at(-1)||'—';$('loadState').textContent='Data '+Object.keys(data).length+'/'+files.length+' dataset tersedia';$('sources').textContent='Snapshot: Quant '+(q.generated||'—')+' · Momentum '+(m.asof||'—')+' · Dividend '+(data['dividend-intelligence.json']?.asof||'—')+' · Market Intelligence '+(data['market-intelligence.json']?.asof||'—')+'.';build();}
 function average(a){const v=a.filter(x=>x!=null&&Number.isFinite(Number(x))).map(Number);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}
 function scoreRow(stock,role,mode){const q=stock.q||{},m=stock.m||{},d=stock.d||{},mi=stock.mi||{},hist=d.quality_history||[],dh=d.history||[],sc=d.scenarios?.find(x=>x.scenario==='Base');let score=0,parts=[],why=[];
@@ -49,6 +82,114 @@ if(role==='tactical'){add('intel',mi.score,0.30,'Market Intelligence score '+fmt
 const norm=parts.length?score/parts.reduce((a,b)=>a+b,0):null;const risk=q.defensive_beta_score;const momentum=q.momentum_score;const adjusted=norm==null?null:mode==='conservative'?(risk==null?norm:norm*0.85+risk*0.15):mode==='aggressive'?(momentum==null?norm:norm*0.85+momentum*0.15):norm;return {score:adjusted==null?null:Math.max(0,Math.min(100,adjusted)),why,coverage:parts.length,quality:qual,source:mi.news?.length||0};}
 function build(){const qmap=new Map((data['quant-factors.json'].stocks||[]).map(x=>[x.ticker,x]));const mmap=new Map((data['momentum.json'].stocks||[]).map(x=>[x.ticker,x]));const dmap=new Map((data['dividend-intelligence.json']?.stocks||[]).map(x=>[x.ticker,x]));const imap=new Map((data['market-intelligence.json']?.items||[]).map(x=>[x.ticker,x]));const tickers=[...new Set([...qmap.keys(),...mmap.keys()])];rows=tickers.map(ticker=>({ticker,q:qmap.get(ticker)||{},m:mmap.get(ticker)||{},d:dmap.get(ticker)||{},mi:imap.get(ticker)||{}}));const defs=[['anchor','01 · LONGTERM ANCHOR','Core holding','Fundamental quality, relative strength, defensive beta, and valuation context.'],['dividend','02 · LONGTERM DIVIDEND ANCHOR','Income holding','Dividend history, payout discipline, indicative yield, and quality data.'],['growth','03 · MIDTERM GROWTH','Growth holding','Momentum, relative strength, EPS growth, trend, and valuation context.'],['tactical','04 · SHORTTERM TECHNICAL + NEWS','Tactical A','Technical setup, confluence, current news coverage, and dated catalysts.'],['tactical','05 · SHORTTERM TECHNICAL + NEWS','Tactical B','Second independent tactical idea; avoid duplicate exposure.']];recipes=defs.map((x,i)=>({role:x[0],title:x[1],tag:x[2],desc:x[3],weight:Number($('w'+i).value)||0}));const used=new Set();selected=recipes.map((r,i)=>{const ranked=rows.map(s=>({stock:s,...scoreRow(s,r.role,$('selection').value)})).filter(x=>x.score!=null).sort((a,b)=>b.score-a.score);const chosen=ranked.find(x=>!used.has(x.stock.ticker))||null;if(chosen)used.add(chosen.stock.ticker);return chosen});render();}
 function render(){const total=recipes.reduce((s,x)=>s+x.weight,0);$('weightTotal').textContent=total.toFixed(1)+'%';$('weightTotal').style.color=Math.abs(total-100)<0.01?'var(--p-green)':'var(--p-red)';$('weightNote').textContent=Math.abs(total-100)<0.01?'Bobot sudah 100%.':'Bobot harus tepat 100% agar nilai alokasi valid.';const cap=Number($('capital').value)||0;const defs=recipes; $('slots').innerHTML=defs.map((r,i)=>{const pick=selected[i];const amount=Math.abs(total-100)<0.01?cap*r.weight/100:null;const options=rows.map(s=>({stock:s,...scoreRow(s,r.role,$('selection').value)})).filter(x=>x.score!=null).sort((a,b)=>b.score-a.score).slice(0,40);const list=options.map(x=>'<option value="'+x.stock.ticker+'" '+(pick?.stock.ticker===x.stock.ticker?'selected':'')+'>'+x.stock.ticker+' · '+fmt(x.score)+'</option>').join('');return '<article class="slot"><div class="slot-head"><div><div class="role">'+r.title+'</div><h3>'+(pick?pick.stock.ticker:'No eligible candidate')+'</h3><p class="desc">'+r.desc+'</p></div><span class="pill">'+r.weight.toFixed(1)+'%</span></div><label class="status">Candidate override</label><select data-slot="'+i+'"><option value="">— Select manually —</option>'+list+'</select><div class="metrics"><div class="metric"><small>Role score</small><b>'+(pick?fmt(pick.score):'—')+'</b></div><div class="metric"><small>Indicative price</small><b>'+(pick?money(pick.stock.q.price):'—')+'</b></div><div class="metric"><small>Allocation</small><b>'+money(amount)+'</b></div></div><ul class="why">'+(pick?pick.why.slice(0,4).map(x=>'<li>'+x+'</li>').join(''):'<li>Data belum cukup untuk memilih kandidat.</li>')+'</ul><div class="amount"><span class="pill '+(pick?.stock.q.quality_score!=null?'warn':'warn')+'">'+(pick?.stock.q.quality_score!=null?'Provider score · verify filing':'Quality belum lengkap')+'</span><strong>'+(pick?fmt(pick.score)+'/100':'—')+'</strong></div><div class="status">Coverage faktor: '+(pick?.coverage??0)+' · Berita tercatat: '+(pick?.source??0)+'</div></article>'}).join('');$('slots').querySelectorAll('select[data-slot]').forEach(sel=>sel.addEventListener('change',e=>{const i=Number(e.target.dataset.slot);if(!e.target.value)return;const s=rows.find(x=>x.ticker===e.target.value);if(!s)return;selected[i]={stock:s,...scoreRow(s,recipes[i].role,$('selection').value)};const duplicates=selected.filter((x,j)=>j!==i&&x?.stock.ticker===s.ticker);if(duplicates.length){$('review').innerHTML='<span class="error">Satu emiten tidak boleh mengisi lebih dari satu slot. Ubah pilihan yang duplikat.</span>';return;}render();renderPerformance();}));const valid=Math.abs(total-100)<0.01&&selected.every(Boolean)&&new Set(selected.map(x=>x.stock.ticker)).size===5;const qualityMissing=selected.filter(x=>x?.stock.q.quality_score==null).length;const sectors={};selected.filter(Boolean).forEach(x=>{const sec=x.stock.q.sector||'Tidak diketahui';sectors[sec]=(sectors[sec]||0)+1});const concentration=Object.entries(sectors).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+' '+x[1]+'/5').join(' · ');const regime=data['market-regime.json']?.current_regime||'N/A';$('review').innerHTML='<div class="metrics"><div class="metric"><small>Selected names</small><b>'+selected.filter(Boolean).length+'/5</b></div><div class="metric"><small>Unique tickers</small><b>'+new Set(selected.filter(Boolean).map(x=>x.stock.ticker)).size+'/5</b></div><div class="metric"><small>Quality gaps</small><b>'+qualityMissing+'</b></div></div><p class="status">Market regime snapshot: <b>'+regime+'</b> · Sector mix: '+(concentration||'—')+'</p><p class="status">'+(valid?'Portfolio composition structurally complete.':'Portfolio belum lengkap: pastikan lima ticker berbeda dan bobot tepat 100%.')+'</p><p class="status">Quality gap bukan nol: jangan menafsirkan ketiadaan skor sebagai kualitas buruk atau baik. Untuk emiten keuangan, model Quality sektoral masih belum tersedia.</p>';const table=selected.map((x,i)=>x?'<tr><td>'+recipes[i].title+'</td><td><b>'+x.stock.ticker+'</b></td><td>'+recipes[i].weight.toFixed(1)+'%</td><td>'+money(valid?cap*recipes[i].weight/100:null)+'</td><td>'+fmt(x.score)+'</td></tr>':'').join('');$('portfolioTable').innerHTML='<div class="table-wrap"><table><thead><tr><th>Role</th><th>Ticker</th><th>Weight</th><th>Amount</th><th>Score</th></tr></thead><tbody>'+table+'</tbody></table></div>';}
+
+
+function trackerLoad(){
+ try{const raw=localStorage.getItem(TRACKER_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object')tracker={...tracker,...parsed};}}catch(e){console.warn('Portfolio tracker local data could not be read',e);}
+ const today=new Date().toISOString().slice(0,10);
+ $('trackerStartDate').value=tracker.startDate||today;$('txDate').value=today;
+ $('trackerInitialCapital').value=tracker.initialCapital||Number($('capital').value)||100000000;
+ $('trackerMode').value=tracker.active?'on':'off';
+}
+function trackerSave(){try{localStorage.setItem(TRACKER_KEY,JSON.stringify(tracker));return true;}catch(e){$('trackerTxStatus').textContent='Gagal menyimpan local storage: '+e.message;return false;}}
+function trackerPrices(){
+ const map=new Map();
+ (data['quant-factors.json']?.stocks||[]).forEach(x=>{if(Number(x.price)>0)map.set(x.ticker,Number(x.price));});
+ (data['momentum.json']?.stocks||[]).forEach(x=>{if(Number(x.price)>0)map.set(x.ticker,Number(x.price));});
+ return map;
+}
+function trackerPositions(){
+ const positions=new Map();
+ for(const tx of [...tracker.transactions].sort((a,b)=>(a.date||'').localeCompare(b.date||''))){
+  const key=(tx.role||'anchor')+'|'+tx.ticker;
+  if(tx.type==='DIVIDEND')continue;
+  const p=positions.get(key)||{role:tx.role,ticker:tx.ticker,qty:0,cost:0,realized:0};
+  if(tx.type==='BUY'){const gross=tx.qty*tx.price;p.cost+=gross+tx.fee;p.qty+=tx.qty;}
+  if(tx.type==='SELL'&&p.qty>0){const qty=Math.min(tx.qty,p.qty),avg=p.cost/p.qty,proceeds=qty*tx.price-tx.fee;p.realized+=proceeds-avg*qty;p.cost-=avg*qty;p.qty-=qty;if(p.qty<1e-8){p.qty=0;p.cost=0;}}
+  positions.set(key,p);
+ }
+ return [...positions.values()].filter(p=>p.qty>0).map(p=>({...p,avgCost:p.cost/p.qty}));
+}
+function trackerEquity(){
+ const prices=trackerPrices(),positions=trackerPositions();
+ const marketValue=positions.reduce((s,p)=>s+p.qty*(prices.get(p.ticker)||0),0);
+ const dividends=tracker.transactions.filter(t=>t.type==='DIVIDEND').reduce((s,t)=>s+t.amount,0);
+ const realized=positions.reduce((s,p)=>s+p.realized,0);
+ const buyCost=tracker.transactions.filter(t=>t.type==='BUY').reduce((s,t)=>s+t.qty*t.price+t.fee,0);
+ const sellCash=tracker.transactions.filter(t=>t.type==='SELL').reduce((s,t)=>s+t.qty*t.price-t.fee,0);
+ const fees=tracker.transactions.reduce((s,t)=>s+(t.fee||0),0);
+ const cash=tracker.initialCapital-buyCost+sellCash+dividends;
+ const unrealized=positions.reduce((s,p)=>s+(prices.get(p.ticker)||0)*p.qty-p.cost,0);
+ const equity=cash+marketValue;
+ return {positions,prices,marketValue,cash,dividends,realized,unrealized,fees,equity,pnl:equity-tracker.initialCapital};
+}
+function roleLabel(role){return ({anchor:'Anchor Longterm',dividend:'Dividend Anchor',growth:'Midterm',tacticalA:'Shortterm A',tacticalB:'Shortterm B'})[role]||role;}
+function roleSlot(role){return ({anchor:0,dividend:1,growth:2,tacticalA:3,tacticalB:4})[role];}
+function renderTracker(){
+ const k=$('trackerKpis');if(!tracker.active){k.innerHTML='<div class="empty">Tracking belum aktif. Atur modal awal lalu klik “Mulai / Perbarui modal awal”.</div>';$('rebalancePanel').innerHTML='<div class="empty">Aktifkan tracking untuk melihat jadwal rebalancing.</div>';return;}
+ const v=trackerEquity(),pnlTone=v.pnl>0?'perf-positive':v.pnl<0?'perf-negative':'perf-neutral';
+ k.innerHTML='<div class="perf-kpi"><small>Total equity</small><b>'+money(v.equity)+'</b></div><div class="perf-kpi"><small>Total PnL · sejak mulai</small><b class="'+pnlTone+'">'+(v.pnl>0?'+':'')+money(v.pnl)+'</b></div><div class="perf-kpi"><small>Unrealized PnL</small><b class="'+(v.unrealized>=0?'perf-positive':'perf-negative')+'">'+(v.unrealized>0?'+':'')+money(v.unrealized)+'</b></div><div class="perf-kpi"><small>Cash tersedia</small><b>'+money(v.cash)+'</b></div>';
+ const roleCurrent={};v.positions.forEach(p=>{(roleCurrent[p.role]??=[]).push(p);});
+ const signalMap=new Map((data['signals.json']?.signals||[]).map(x=>[x.ticker,x]));
+ const journalMap=new Map((data['technical-journal.json']?.trades||[]).filter(x=>!x.closed).map(x=>[x.ticker,x]));
+ const specs=[{role:'anchor',name:'Anchor Longterm',cadence:'Bulanan',days:30,idx:0},{role:'dividend',name:'Dividend Anchor',cadence:'Bulanan',days:30,idx:1},{role:'growth',name:'Midterm',cadence:'14 hari',days:14,idx:2},{role:'tacticalA',name:'Shortterm A',cadence:'Teknikal · harian',days:1,idx:3},{role:'tacticalB',name:'Shortterm B',cadence:'Teknikal · harian',days:1,idx:4}];
+ const now=new Date();const dateDiff=(a,b)=>Math.floor((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);
+ const plans=specs.map(s=>{
+  const held=roleCurrent[s.role]||[],current=held.map(x=>x.ticker).join(', ')||'Belum ada posisi',target=selected[s.idx]?.stock?.ticker||'—';
+  const review=tracker.reviews.find(x=>x.role===s.role),last=review?.date||null,elapsed=last?dateDiff(last,now.toISOString().slice(0,10)):999;
+  const due=elapsed>=s.days;
+  const technical= s.role.startsWith('tactical')&&held.length?held.map(p=>{const sig=signalMap.get(p.ticker),journal=journalMap.get(p.ticker);return {ticker:p.ticker,weak:!sig||String(sig.signal).toLowerCase()!=='bullish'||Number(sig.agree||sig.confluence||0)<3,signal:sig?.signal||'Tidak tersedia',journal:journal?'Setup aktif':'Tidak ada setup aktif'};}):[];
+  const weak=technical.some(x=>x.weak);
+  const differs=held.length===0||!held.some(x=>x.ticker===target);
+  const actionable=s.role.startsWith('tactical')?(differs||weak):(due&&differs);
+  const reason=s.role.startsWith('tactical')?(weak?'Sinyal teknikal melemah / setup tidak aktif':differs?'Kandidat teknikal berubah':'Sinyal masih mendukung'):due?(differs?'Jadwal evaluasi tiba dan kandidat berubah':'Jadwal evaluasi tiba; kandidat masih sama'):'Belum jatuh tempo';
+  return {...s,current,target,last,due,actionable,reason,technical};
+ });
+ $('rebalancePanel').innerHTML='<div class="table-wrap"><table><thead><tr><th>Mandat</th><th>Jadwal</th><th>Posisi saat ini</th><th>Target kandidat SPC</th><th>Status / tindakan</th></tr></thead><tbody>'+plans.map(p=>'<tr><td><b>'+p.name+'</b></td><td>'+p.cadence+(p.last?'<br><span class="status">Review '+p.last+'</span>':'<br><span class="status">Belum direview</span>')+'</td><td>'+p.current+'</td><td><b>'+p.target+'</b></td><td>'+(p.actionable?'<span class="perf-neutral">Perlu ditinjau</span><br><b>'+p.reason+'</b><br><span class="status">Rencana: '+(p.current==='Belum ada posisi'?'MASUK '+p.target:'KELUAR '+p.current+' → MASUK '+p.target)+'</span>':'<span class="perf-positive">'+(p.due?'Review jatuh tempo · kandidat sama':'Belum jatuh tempo')+'</span><br><span class="status">'+p.reason+'</span>')+(p.technical.length?'<br><span class="status">'+p.technical.map(x=>x.ticker+': '+x.signal+' · '+x.journal).join(' | ')+'</span>':'')+'<br><button class="btn" data-review="'+p.role+'">Tandai sudah direview</button></td></tr>').join('')+'</tbody></table></div><p class="status">Rekomendasi target menggunakan snapshot kandidat terbaru. Periksa fundamental, sinyal, likuiditas, dan harga fill sebelum transaksi. Catat SELL dan BUY aktual secara terpisah di form transaksi; sistem tidak menganggap pergantian sudah terjadi hanya karena review.</p>';
+ $('rebalancePanel').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{const role=b.dataset.review;tracker.reviews=tracker.reviews.filter(x=>x.role!==role);tracker.reviews.push({role,date:new Date().toISOString().slice(0,10)});tracker.rebalanceLog.push({date:new Date().toISOString().slice(0,10),role,action:'REVIEWED',note:'Review rebalancing ditandai selesai'});trackerSave();renderTracker();});
+ const snapshots=[...tracker.snapshots].sort((a,b)=>a.date.localeCompare(b.date));
+ $('monthlyPnl').innerHTML=snapshots.length?'<div class="table-wrap"><table><thead><tr><th>Bulan / tanggal snapshot</th><th>Equity</th><th>Perubahan PnL</th><th>Return periode</th></tr></thead><tbody>'+snapshots.map((s,i)=>{const prev=i?snapshots[i-1].equity:tracker.initialCapital,delta=s.equity-prev,ret=prev?delta/prev*100:null;return '<tr><td><b>'+s.date.slice(0,7)+'</b><br><span class="status">'+s.date+'</span></td><td>'+money(s.equity)+'</td><td class="'+(delta>=0?'perf-positive':'perf-negative')+'">'+(delta>0?'+':'')+money(delta)+'</td><td class="'+(ret>=0?'perf-positive':'perf-negative')+'">'+(ret==null?'—':(ret>0?'+':'')+fmt(ret)+'%')+'</td></tr>';}).join('')+'</tbody></table></div><p class="status">Perubahan dihitung dari snapshot sebelumnya (snapshot pertama dibanding modal awal). Simpan snapshot pada akhir bulan agar menjadi catatan PnL bulanan. Bulan tanpa snapshot tidak direkonstruksi otomatis.</p>':'<div class="empty">Belum ada snapshot. Simpan snapshot pada akhir bulan untuk membangun rekam PnL bulanan.</div>';
+ $('trackerPositions').innerHTML=v.positions.length?'<div class="table-wrap"><table><thead><tr><th>Mandat</th><th>Ticker</th><th>Qty</th><th>Avg cost</th><th>Harga terbaru</th><th>Market value</th><th>Unrealized PnL</th></tr></thead><tbody>'+v.positions.map(p=>{const price=v.prices.get(p.ticker)||0,unreal=price*p.qty-p.cost;return '<tr><td>'+roleLabel(p.role)+'</td><td><b>'+p.ticker+'</b></td><td>'+fmt(p.qty)+'</td><td>'+money(p.avgCost)+'</td><td>'+(price?money(price):'—')+'</td><td>'+money(price*p.qty)+'</td><td class="'+(unreal>=0?'perf-positive':'perf-negative')+'">'+(unreal>0?'+':'')+money(unreal)+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="empty">Belum ada posisi aktif. Catat transaksi BUY untuk mulai membangun portfolio.</div>';
+ const txs=[...tracker.transactions].sort((a,b)=>b.date.localeCompare(a.date));
+ $('trackerHistory').innerHTML=txs.length?'<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Mandat</th><th>Ticker</th><th>Qty</th><th>Harga / nominal</th><th>Fee</th></tr></thead><tbody>'+txs.map(t=>'<tr><td>'+t.date+'</td><td>'+t.type+'</td><td>'+roleLabel(t.role)+'</td><td><b>'+t.ticker+'</b></td><td>'+fmt(t.qty||0)+'</td><td>'+money(t.type==='DIVIDEND'?t.amount:t.price)+'</td><td>'+money(t.fee||0)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada transaksi.</div>';
+}
+function trackerStart(){
+ const cap=Number($('trackerInitialCapital').value),date=$('trackerStartDate').value;
+ if(!Number.isFinite(cap)||cap<=0||!date){alert('Isi modal awal dan tanggal mulai yang valid.');return;}
+ if(tracker.active&&tracker.transactions.length&&!confirm('Memperbarui modal awal akan mengubah basis perhitungan PnL. Lanjutkan?'))return;
+ tracker.active=true;tracker.initialCapital=cap;tracker.startDate=date;$('trackerMode').value='on';trackerSave();renderTracker();
+}
+function trackerAddTransaction(){
+ if(!tracker.active){alert('Aktifkan tracking terlebih dahulu.');return;}
+ const type=$('txType').value,ticker=$('txTicker').value.trim().toUpperCase(),role=$('txRole').value,date=$('txDate').value,qty=Number($('txQty').value),price=Number($('txPrice').value),fee=Number($('txFee').value)||0,amount=Number($('txDividend').value);
+ if(!ticker||!date){alert('Ticker dan tanggal transaksi wajib diisi.');return;}
+ if(type==='DIVIDEND'){
+  if(!Number.isFinite(amount)||amount<=0){alert('Isi nominal dividen bersih yang diterima.');return;}
+  tracker.transactions.push({id:Date.now(),type,ticker,role,date,amount,fee:0});
+ }else{
+  if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(price)||price<=0||fee<0){alert('Jumlah saham, harga eksekusi, dan fee harus valid.');return;}
+  if(type==='SELL'){
+   const pos=trackerPositions().find(p=>p.role===role&&p.ticker===ticker);
+   if(!pos||pos.qty<qty){alert('Jumlah jual melebihi posisi yang tercatat untuk mandat ini.');return;}
+  }
+  tracker.transactions.push({id:Date.now(),type,ticker,role,date,qty,price,fee});
+ }
+ trackerSave();$('trackerTxStatus').textContent='Transaksi tersimpan di browser lokal. Pastikan tanggal dan harga sesuai contract note.';$('txTicker').value='';$('txQty').value='';$('txPrice').value='';$('txFee').value='0';$('txDividend').value='';renderTracker();
+}
+function trackerSnapshot(){
+ if(!tracker.active){alert('Aktifkan tracking terlebih dahulu.');return;}
+ const date=new Date().toISOString().slice(0,10),v=trackerEquity(),snapshot={date,equity:v.equity,cash:v.cash,marketValue:v.marketValue,realized:v.realized,unrealized:v.unrealized,dividends:v.dividends,fees:v.fees};
+ tracker.snapshots=tracker.snapshots.filter(x=>x.date.slice(0,7)!==date.slice(0,7));tracker.snapshots.push(snapshot);trackerSave();renderTracker();
+}
+function trackerExport(){
+ const rows=[['date','type','role','ticker','qty','price','amount','fee'],...tracker.transactions.map(t=>[t.date,t.type,t.role,t.ticker,t.qty||'',t.price||'',t.amount||'',t.fee||0])];
+ const csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='spc-personal-portfolio-transactions.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function trackerReset(){
+ if(!confirm('Hapus seluruh transaksi, snapshot, dan review portfolio dari browser ini? Tindakan ini tidak dapat dibatalkan. Export backup terlebih dahulu bila diperlukan.'))return;
+ tracker={active:false,initialCapital:0,startDate:'',transactions:[],snapshots:[],reviews:[],rebalanceLog:[]};trackerSave();trackerLoad();renderTracker();
+}
 
 function renderPerformance(){
  const host=$('performanceResult'),bt=data['backtest-all.json']; if(!host)return;
@@ -72,6 +213,6 @@ function renderPerformance(){
  '</tbody></table></div><p class="status">* Weighted metrics dinormalisasi hanya pada bobot holdings yang memiliki sampel historis. P/L adalah ilustrasi terhadap modal per role, bukan simulasi cashflow/compounding portofolio. '+(holdings.some(x=>!x.count)?'Ticker tanpa sampel historis ditampilkan sebagai — dan dikeluarkan dari agregat.':'Semua ticker terpilih memiliki sampel pada setup ini.')+'</p>';
 }
 
-$('rebuild').onclick=()=>{build();renderPerformance()};$('reset').onclick=()=>{[25,25,20,15,15].forEach((v,i)=>$('w'+i).value=v);build()};['capital','selection','w0','w1','w2','w3','w4'].forEach(id=>$(id).addEventListener('change',()=>{build();renderPerformance()}));['perfSetup','perfHorizon','perfCapital'].forEach(id=>$(id).addEventListener('change',renderPerformance));$('export').onclick=()=>{const total=recipes.reduce((s,x)=>s+x.weight,0),cap=Number($('capital').value)||0;const lines=[['Role','Ticker','WeightPct','AllocationIDR','RoleScore','QualityScore'],...recipes.map((r,i)=>[r.title,selected[i]?.stock.ticker||'',r.weight,Math.abs(total-100)<0.01?cap*r.weight/100:'',selected[i]?.score??'',selected[i]?.stock.q.quality_score??''])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='spc-portfolio-recipe.csv';a.click();URL.revokeObjectURL(a.href)};
-load().then(()=>renderPerformance()).catch(e=>{$('loadState').textContent='Gagal memuat data';$('loadState').className='error';$('slots').innerHTML='<div class="empty">'+e.message+'</div>';});
+$('rebuild').onclick=()=>{build();renderPerformance()};$('trackerStart').onclick=trackerStart;$('trackerAddTx').onclick=trackerAddTransaction;$('trackerSnapshot').onclick=trackerSnapshot;$('trackerExport').onclick=trackerExport;$('trackerReset').onclick=trackerReset;$('reset').onclick=()=>{[25,25,20,15,15].forEach((v,i)=>$('w'+i).value=v);build()};['capital','selection','w0','w1','w2','w3','w4'].forEach(id=>$(id).addEventListener('change',()=>{build();renderPerformance()}));['perfSetup','perfHorizon','perfCapital'].forEach(id=>$(id).addEventListener('change',renderPerformance));$('export').onclick=()=>{const total=recipes.reduce((s,x)=>s+x.weight,0),cap=Number($('capital').value)||0;const lines=[['Role','Ticker','WeightPct','AllocationIDR','RoleScore','QualityScore'],...recipes.map((r,i)=>[r.title,selected[i]?.stock.ticker||'',r.weight,Math.abs(total-100)<0.01?cap*r.weight/100:'',selected[i]?.score??'',selected[i]?.stock.q.quality_score??''])];const csv=lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='spc-portfolio-recipe.csv';a.click();URL.revokeObjectURL(a.href)};
+load().then(()=>{trackerLoad();renderPerformance();renderTracker();}).catch(e=>{$('loadState').textContent='Gagal memuat data';$('loadState').className='error';$('slots').innerHTML='<div class="empty">'+e.message+'</div>';});
 </script><script src="./global-nav.js?v=20261129-portfolio-recipe" defer></script></body></html>
