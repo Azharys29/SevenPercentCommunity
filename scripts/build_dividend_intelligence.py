@@ -153,6 +153,26 @@ def rounded(v, digits=2):
     return round(v, digits) if v is not None and math.isfinite(v) else None
 
 
+def calculate_dpr(dividend_per_share, reported_eps, net_income, shares, fx_to_idr):
+    """Calculate indicative payout ratio with currency normalization and a transparent EPS fallback."""
+    dps = num(dividend_per_share)
+    fx = num(fx_to_idr)
+    if dps is None or dps <= 0 or fx is None or fx <= 0:
+        return None, None
+    eps = num(reported_eps)
+    if eps is not None and eps > 0:
+        eps_idr = eps * fx
+        method = "reported_eps_currency_normalized"
+    else:
+        ni, share_count = num(net_income), num(shares)
+        if ni is None or ni <= 0 or share_count is None or share_count <= 0:
+            return None, None
+        eps_idr = ni / share_count
+        method = "net_income_per_share_proxy"
+    if eps_idr <= 0:
+        return None, None
+    return rounded(dps / eps_idr * 100), method
+
 
 def quality_history(ticker, income, balance, cashflow, revenue, net_income):
     """Derive annual quality diagnostics from provider statements; never fill missing years."""
@@ -250,13 +270,13 @@ def build_stock(ticker, meta, now_year):
         ep = eps.get(year)
         # Yahoo dividend history can be incomplete or reflect corporate-action adjustments.
         dps = divs.get(year)
-        dpr = (dps / ep * 100) if reporting_fx_to_idr is not None and dps is not None and ep is not None and ep > 0 else None
+        dpr, dpr_method = calculate_dpr(dps, ep, ni, shares, reporting_fx_to_idr)
         npm = (ni / rev * 100) if ni is not None and rev is not None and rev > 0 else None
         hist.append({
             "year": year, "revenue": rounded(rev, 0), "net_income": rounded(ni, 0),
             "eps": rounded(ep, 2), "npm_pct": rounded(npm),
             "dividend_per_share": rounded(dps), "dividend_yield_pct": rounded(dps / price * 100) if dps is not None and price else None,
-            "dpr_pct": rounded(dpr),
+            "dpr_pct": dpr, "dpr_method": dpr_method,
         })
 
     model_years = hist[:3]
@@ -390,7 +410,7 @@ def main():
         "methodology": {
             "revenue_estimate": "Current-year reported quarterly revenue annualized by reported months; fallback to latest annual revenue when YTD data unavailable.",
             "currency_normalization": "All numeric annual, quarterly, balance-sheet and cash-flow statement rows are converted from the explicitly reported financialCurrency to IDR before combining with IDR dividends and prices. Quote currency is never used as a substitute for missing financial-statement currency; unknown currencies remain unavailable.",
-            "dividend_estimate": "Estimated IDR revenue × scenario NPM × scenario DPR ÷ shares outstanding; estimated yield = IDR DPS ÷ latest IDR price.",
+            "dividend_estimate": "Estimated IDR revenue × scenario NPM × scenario DPR ÷ shares outstanding; estimated yield = IDR DPS ÷ latest IDR price. DPR uses reported EPS normalized to IDR where available; otherwise it uses net income divided by shares outstanding as an explicitly labelled proxy. Only valid observations from the latest three calendar years are averaged.",
             "payment_pattern": "Actual historical dividend payment dates from Yahoo Finance over three years; months are historical windows, not guaranteed future payment dates. Multiple payments in a year are flagged as a possible interim/instalment pattern and must be verified against official IDX/KSEI/issuer announcements.",
             "scenario_factors": {"Conservative": {"npm": 0.85, "dpr": 0.8}, "Base": {"npm": 1.0, "dpr": 1.0}, "Optimistic": {"npm": 1.1, "dpr": 1.1}},
             "caveat": "Exploratory estimate only. Fiscal periods, special dividends, share changes, corporate actions and incomplete Yahoo data may distort results. Validate against official filings.",
