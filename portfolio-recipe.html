@@ -128,11 +128,11 @@ function trackerEquity(){
 function roleLabel(role){return ({anchor:'Anchor Longterm',dividend:'Dividend Anchor',growth:'Midterm',tacticalA:'Shortterm A',tacticalB:'Shortterm B'})[role]||role;}
 function roleSlot(role){return ({anchor:0,dividend:1,growth:2,tacticalA:3,tacticalB:4})[role];}
 function shorttermCandidate(idx){
- const early=data['early-signals.json']?.items||[];
- const ready=early.filter(x=>String(x.stage||'').toUpperCase()==='READY'&&Number(x.setup_score)>=60&&Number(x.rr_tp1||0)>=1.5).sort((a,b)=>Number(b.setup_score)-Number(a.setup_score));
- if(ready.length)return ready[idx-3]?.ticker||ready[0].ticker;
+ const candidates=[],seen=new Set();
+ const early=(data['early-signals.json']?.items||[]).filter(x=>String(x.stage||'').toUpperCase()==='READY'&&Number(x.setup_score)>=60&&Number(x.rr_tp1||0)>=1.5).sort((a,b)=>Number(b.setup_score)-Number(a.setup_score));
  const mom=(data['momentum.json']?.stocks||[]).filter(x=>String(x.signal||'').toLowerCase()==='bullish'&&Number(x.confluence)>=3&&Number(x.technical_score)>=25&&Number(x.rsi)>=50&&Number(x.rsi)<70).sort((a,b)=>Number(b.technical_score)-Number(a.technical_score));
- return mom[idx-3]?.ticker||mom[0]?.ticker||'—';
+ [...early,...mom].forEach(x=>{if(x.ticker&&!seen.has(x.ticker)){seen.add(x.ticker);candidates.push(x.ticker);}});
+ return candidates[idx-3]||'—';
 }
 function renderTracker(){
  const k=$('trackerKpis');if(!tracker.active){k.innerHTML='<div class="empty">Tracking belum aktif. Atur modal awal lalu klik “Mulai / Perbarui modal awal”.</div>';$('rebalancePanel').innerHTML='<div class="empty">Aktifkan tracking untuk melihat jadwal rebalancing.</div>';return;}
@@ -150,8 +150,8 @@ function renderTracker(){
   const technical= s.role.startsWith('tactical')&&held.length?held.map(p=>{const sig=signalMap.get(p.ticker),journal=journalMap.get(p.ticker);return {ticker:p.ticker,weak:!sig||String(sig.signal).toLowerCase()!=='bullish'||Number(sig.agree||sig.confluence||0)<3,signal:sig?.signal||'Tidak tersedia',journal:journal?'Setup aktif':'Tidak ada setup aktif'};}):[];
   const weak=technical.some(x=>x.weak);
   const differs=held.length===0||!held.some(x=>x.ticker===target);
-  const actionable=s.role.startsWith('tactical')?(differs||weak):(due&&differs);
-  const reason=s.role.startsWith('tactical')?(weak?'Sinyal teknikal melemah / setup tidak aktif':differs?'Kandidat teknikal berubah':'Sinyal masih mendukung'):due?(differs?'Jadwal evaluasi tiba dan kandidat berubah':'Jadwal evaluasi tiba; kandidat masih sama'):'Belum jatuh tempo';
+  const actionable=target!=='—'&&(s.role.startsWith('tactical')?(differs||weak):(due&&differs));
+  const reason=target==='—'?'Belum ada kandidat teknikal yang memenuhi kriteria':s.role.startsWith('tactical')?(weak?'Sinyal teknikal melemah / setup tidak aktif':differs?'Kandidat teknikal berubah':'Sinyal masih mendukung'):due?(differs?'Jadwal evaluasi tiba dan kandidat berubah':'Jadwal evaluasi tiba; kandidat masih sama'):'Belum jatuh tempo';
   return {...s,current,target,last,due,actionable,reason,technical};
  });
  $('rebalancePanel').innerHTML='<div class="table-wrap"><table><thead><tr><th>Mandat</th><th>Jadwal</th><th>Posisi saat ini</th><th>Target kandidat SPC</th><th>Status / tindakan</th></tr></thead><tbody>'+plans.map(p=>'<tr><td><b>'+p.name+'</b></td><td>'+p.cadence+(p.last?'<br><span class="status">Review '+p.last+'</span>':'<br><span class="status">Belum direview</span>')+'</td><td>'+p.current+'</td><td><b>'+p.target+'</b></td><td>'+(p.actionable?'<span class="perf-neutral">Perlu ditinjau</span><br><b>'+p.reason+'</b><br><span class="status">Rencana: '+(p.current==='Belum ada posisi'?'MASUK '+p.target:'KELUAR '+p.current+' → MASUK '+p.target)+'</span>':'<span class="perf-positive">'+(p.due?'Review jatuh tempo · kandidat sama':'Belum jatuh tempo')+'</span><br><span class="status">'+p.reason+'</span>')+(p.technical.length?'<br><span class="status">'+p.technical.map(x=>x.ticker+': '+x.signal+' · '+x.journal).join(' | ')+'</span>':'')+'<br><button class="btn" data-review="'+p.role+'">Tandai sudah direview</button></td></tr>').join('')+'</tbody></table></div><p class="status">Rekomendasi target menggunakan snapshot kandidat terbaru. Periksa fundamental, sinyal, likuiditas, dan harga fill sebelum transaksi. Catat SELL dan BUY aktual secara terpisah di form transaksi; sistem tidak menganggap pergantian sudah terjadi hanya karena review.</p>';
