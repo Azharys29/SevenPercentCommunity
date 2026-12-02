@@ -1,0 +1,139 @@
+/* SPC page composition layer — structural layout, not a color-only theme.
+   Scoped by page landmarks so existing application logic and data bindings remain untouched. */
+
+/* Shared workspace framing */
+body:has(#panel-pulse) .shell,
+body:has(#financialChart) .wrap,
+body:has(#portfolioSettings) .wrap,
+body:has(#dividendCalendarPanel) .wrap,
+body:has(#app) .wrap{
+  max-width:1680px!important;
+  padding:clamp(16px,2.5vw,34px) clamp(14px,2.4vw,38px) 64px!important;
+}
+body:has(#panel-pulse) .masthead,
+body:has(#financialChart) .top,
+body:has(#dividendCalendarPanel) .top{
+  position:relative;min-height:58px;align-items:center;
+}
+body:has(#panel-pulse) .hero,
+body:has(#financialChart) .hero,
+body:has(#portfolioSettings) .head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);
+  align-items:end;gap:clamp(18px,3vw,42px);
+  padding:clamp(24px,3.5vw,46px) 0 clamp(18px,2vw,26px)!important;
+}
+body:has(#panel-pulse) .hero>div:first-child,
+body:has(#financialChart) .hero>div:first-child{max-width:850px}
+body:has(#panel-pulse) .snapshot,
+body:has(#financialChart) .tickerbox,
+body:has(#portfolioSettings) .snapshot{align-self:end;min-width:0}
+
+/* Market Command Center: terminal-like workspace with a strong overview hierarchy */
+body:has(#panel-pulse) .tabbar{
+  position:sticky;top:8px;z-index:12;backdrop-filter:blur(16px);
+  display:flex;gap:8px;padding:7px;margin:10px 0 24px;
+}
+body:has(#panel-pulse) .section-head{margin:26px 0 15px;align-items:flex-end}
+body:has(#panel-pulse) .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+body:has(#panel-pulse) .kpis .card{min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+body:has(#panel-pulse) .kpi-value{font-size:clamp(25px,2.5vw,36px);line-height:1.1}
+body:has(#panel-pulse) .grid.two{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:14px}
+body:has(#panel-pulse) .grid.two>.card{min-height:300px}
+body:has(#panel-pulse) .factor-layout{grid-template-columns:minmax(0,1.45fr) minmax(300px,.75fr);gap:14px}
+body:has(#panel-pulse) .factor-layout>.card{min-height:390px}
+body:has(#panel-pulse) .scatter{min-height:340px}
+body:has(#panel-pulse) #panel-factor>.table-wrap{margin-top:14px}
+body:has(#panel-pulse) .table-wrap{max-height:66vh}
+
+/* Fundamental: two-column research canvas, paired charts, then full-width evidence */
+body:has(#financialChart) .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+body:has(#financialChart) .kpi{min-height:112px;display:flex;flex-direction:column;justify-content:center}
+body:has(#financialChart) .section{margin:0 0 18px}
+body:has(#financialChart) .sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:28px 0 14px}
+body:has(#financialChart) .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px}
+body:has(#financialChart) .grid2>.panel{min-height:300px}
+body:has(#financialChart) .chart{width:100%;min-height:230px}
+body:has(#financialChart) .gapgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+body:has(#financialChart) .peergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body:has(#financialChart) .insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body:has(#financialChart) .coverage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+body:has(#financialChart) .section:has(#statementBody)>.sectionhead{align-items:center}
+body:has(#financialChart) #statementKpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+body:has(#financialChart) .tablewrap{max-height:520px}
+
+/* Dividend intelligence: calendar as the visual anchor, discovery controls and map as a second workspace */
+body:has(#dividendCalendarPanel) .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px}
+body:has(#dividendCalendarPanel) .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+body:has(#dividendCalendarPanel) .controls{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(150px,.7fr)) auto;gap:10px;align-items:center;margin:18px 0}
+body:has(#dividendCalendarPanel) .div-calendar{padding:clamp(16px,2vw,26px);margin:0 0 18px}
+body:has(#dividendCalendarPanel) .month-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+body:has(#dividendCalendarPanel) .month-card{min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+body:has(#dividendCalendarPanel) .month-card .m-count{font-size:clamp(24px,2.4vw,32px)}
+body:has(#dividendCalendarPanel) #dividendQualityPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body:has(#dividendCalendarPanel) .tw{max-height:65vh}
+
+/* Portfolio Recipe: construction lab first, candidate allocation as a portfolio board */
+body:has(#portfolioSettings) .quick-nav{position:sticky;top:8px;z-index:12;backdrop-filter:blur(14px);padding:8px;border:1px solid var(--line);border-radius:12px;background:#0d0d18d9}
+body:has(#portfolioSettings) .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:14px;margin:18px 0}
+body:has(#portfolioSettings) #portfolioSettings{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+body:has(#portfolioSettings) #portfolioSettings>.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body:has(#portfolioSettings) #portfolioSettings>.allocation{grid-template-columns:repeat(5,minmax(0,1fr))}
+body:has(#portfolioSettings) .slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+body:has(#portfolioSettings) .slots>.slot{grid-column:span 2;min-height:270px;display:flex;flex-direction:column}
+body:has(#portfolioSettings) .slots>.slot:first-child{grid-column:span 3}
+body:has(#portfolioSettings) .slots>.slot:nth-child(2){grid-column:span 3}
+body:has(#portfolioSettings) .slots .metrics{margin-top:auto;padding-top:12px}
+body:has(#portfolioSettings) #livePortfolio{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+body:has(#portfolioSettings) #livePortfolio>.perf-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+body:has(#portfolioSettings) #livePortfolio>#trackerKpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+body:has(#portfolioSettings) #livePortfolio>h3{margin-top:24px!important;padding-top:14px;border-top:1px solid var(--line)}
+body:has(#portfolioSettings) #performanceLab{margin-top:22px!important}
+body:has(#portfolioSettings) .perf-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+body:has(#portfolioSettings) .table-wrap{max-height:520px}
+
+/* Stock Detail: identity and quote first, then analytical modules on a responsive grid */
+body:has(#app) #app:not(.loading){display:block}
+body:has(#app) #app .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+body:has(#app) #app .herohead{display:flex;align-items:center;justify-content:space-between;gap:20px}
+body:has(#app) #app .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body:has(#app) #app .indicator-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body:has(#app) #app .two,body:has(#app) #app .charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body:has(#app) #app .chart-card{min-width:0;min-height:280px}
+body:has(#app) #app .section-title{display:flex;align-items:center;gap:12px}
+body:has(#app) #app .tablewrap{max-height:480px;overflow:auto}
+
+/* Tablet and phone: collapse columns deliberately; keep wide tables independently scrollable */
+@media(max-width:1100px){
+ body:has(#panel-pulse) .grid.two,body:has(#panel-pulse) .factor-layout,
+ body:has(#financialChart) .grid2{grid-template-columns:1fr}
+ body:has(#financialChart) .gapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#financialChart) .peergrid,body:has(#financialChart) .insights{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#portfolioSettings) .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#portfolioSettings) .slots>.slot,body:has(#portfolioSettings) .slots>.slot:first-child,body:has(#portfolioSettings) .slots>.slot:nth-child(2){grid-column:span 1}
+ body:has(#app) #app .indicator-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ body:has(#panel-pulse) .hero,body:has(#financialChart) .hero,body:has(#portfolioSettings) .head{grid-template-columns:1fr;gap:14px}
+ body:has(#panel-pulse) .kpis,body:has(#financialChart) .kpis,body:has(#dividendCalendarPanel) .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#financialChart) .gapgrid,body:has(#financialChart) .peergrid,body:has(#financialChart) .insights,body:has(#financialChart) .coverage{grid-template-columns:1fr}
+ body:has(#financialChart) .grid2{grid-template-columns:1fr}
+ body:has(#dividendCalendarPanel) .hero{grid-template-columns:1fr}
+ body:has(#dividendCalendarPanel) .controls{grid-template-columns:1fr 1fr}
+ body:has(#dividendCalendarPanel) .controls input{grid-column:1/-1}
+ body:has(#dividendCalendarPanel) .month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body:has(#portfolioSettings) .intro,body:has(#portfolioSettings) #portfolioSettings>.controls{grid-template-columns:1fr}
+ body:has(#portfolioSettings) #portfolioSettings>.allocation{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#portfolioSettings) .slots{grid-template-columns:1fr}
+ body:has(#portfolioSettings) .slots>.slot,body:has(#portfolioSettings) .slots>.slot:first-child,body:has(#portfolioSettings) .slots>.slot:nth-child(2){grid-column:1}
+ body:has(#portfolioSettings) #livePortfolio>.perf-controls{grid-template-columns:1fr 1fr}
+ body:has(#portfolioSettings) #livePortfolio>#trackerKpis,body:has(#portfolioSettings) .perf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#app) #app .hero,body:has(#app) #app .herohead{grid-template-columns:1fr;display:flex;flex-direction:column;align-items:flex-start}
+ body:has(#app) #app .grid,body:has(#app) #app .indicator-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:has(#app) #app .two,body:has(#app) #app .charts{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ body:has(#dividendCalendarPanel) .controls{grid-template-columns:1fr}
+ body:has(#dividendCalendarPanel) .controls input{grid-column:auto}
+ body:has(#portfolioSettings) #livePortfolio>.perf-controls{grid-template-columns:1fr}
+ body:has(#app) #app .grid,body:has(#app) #app .indicator-grid{grid-template-columns:1fr}
+}
