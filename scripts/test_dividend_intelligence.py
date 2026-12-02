@@ -43,6 +43,17 @@ def main():
     assert estimate(1000, 10, 120, 10, 100)[2] == 12
     test_quality_history_uses_reported_values_only()
 
+    # DPR must normalize reported EPS into IDR before comparing with IDR dividends.
+    from build_dividend_intelligence import calculate_dpr
+    reported_dpr, reported_method = calculate_dpr(50, 2, 1000, 100, 16000)
+    assert reported_dpr == 0.16
+    assert reported_method == "reported_eps_currency_normalized"
+    # If Yahoo omits EPS, derive a transparent indicative EPS proxy from IDR net income / shares.
+    proxy_dpr, proxy_method = calculate_dpr(40, None, 1000, 100, 1)
+    assert proxy_dpr == 400.0
+    assert proxy_method == "net_income_per_share_proxy"
+    assert calculate_dpr(40, None, -1000, 100, 1) == (None, None)
+
     # USD quarterly values must be normalized before annualization, not just annual rows.
     import pandas as pd
     from build_dividend_intelligence import scale_statement_currency
