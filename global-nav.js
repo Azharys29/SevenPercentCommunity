@@ -59,7 +59,7 @@ function allowed(item){return accessRole==='admin'||!ADMIN_ONLY.has(item[1].spli
 function visibleItems(group){return group.items.filter(allowed);}
 async function resolveAccess(){
  let session=null;
- try{session=JSON.parse(localStorage.getItem(AUTH_STORAGE)||'null')}catch{}
+ try{session=JSON.parse((localStorage.getItem(AUTH_STORAGE)||localStorage.getItem('spc_admin_session'))||'null')}catch{}
  if(!session?.access_token){accessRole='guest';accessReady=true;return}
  try{
   const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'};
