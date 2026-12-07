@@ -45,7 +45,7 @@ async function check(){
   else{logoutLocal();msg($('#loginMsg'),'Akun ini belum terdaftar sebagai admin.',true)}
  }catch(e){logoutLocal();msg($('#loginMsg'),'Sesi tidak valid. Silakan login kembali. '+e.message,true)}
 }
-function logoutLocal(){localStorage.removeItem('spc_admin_session');accessToken=null;current=null}
+function logoutLocal(){localStorage.removeItem('spc_admin_session');localStorage.removeItem('sb-njghchwtcyoieymkodzj-auth-token');accessToken=null;current=null}
 $('#loginBtn').onclick=async()=>{
  const btn=$('#loginBtn'); btn.disabled=true; msg($('#loginMsg'),'Menghubungkan ke Supabase…');
  try{
