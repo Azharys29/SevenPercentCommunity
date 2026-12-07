@@ -50,11 +50,41 @@ const groups=[
 ['AI Settings','ai-settings.html','Atur menu yang menggunakan Gemini']]}
 ];
 const current=decodeURI(location.pathname.split('/').pop()||'index.html');
+const ADMIN_ONLY=new Set(['recommendation-analytics.html','recommendation-report.html','technical-journal.html','backtest.html','system-health.html','research-manual.html','admin.html','ai-insights.html','ai-login.html','ai-settings.html']);
+const SUPABASE_URL='https://njghchwtcyoieymkodzj.supabase.co';
+const SUPABASE_KEY='sb_publishable_PqtSIs0LASiKcUjW8P3cJw_W27mGAoJ';
+const AUTH_STORAGE='sb-njghchwtcyoieymkodzj-auth-token';
+let accessRole='guest',accessUser=null,accessReady=false;
+function allowed(item){return accessRole==='admin'||!ADMIN_ONLY.has(item[1].split('#')[0]);}
+function visibleItems(group){return group.items.filter(allowed);}
+async function resolveAccess(){
+ let session=null;
+ try{session=JSON.parse(localStorage.getItem(AUTH_STORAGE)||'null')}catch{}
+ if(!session?.access_token){accessRole='guest';accessReady=true;return}
+ try{
+  const headers={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'};
+  const userRes=await fetch(SUPABASE_URL+'/auth/v1/user',{headers});
+  if(!userRes.ok)throw new Error('session invalid');
+  accessUser=await userRes.json();
+  const roleRes=await fetch(SUPABASE_URL+'/rest/v1/rpc/is_recommendation_admin',{method:'POST',headers,body:'{}'});
+  accessRole=roleRes.ok&&(await roleRes.json())===true?'admin':'member';
+  if(accessRole==='admin')localStorage.setItem('spc_admin_session',JSON.stringify(session));
+  else localStorage.removeItem('spc_admin_session');
+ }catch(e){accessRole='guest';accessUser=null}
+ accessReady=true;
+}
+
 // Cache-bust shared navigation after menu updates so GitHub Pages/mobile browsers do not keep an older menu script.
 
 const all=groups.flatMap(g=>g.items);
 const fontLink=document.createElement('link');fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap';document.head.appendChild(fontLink);
 const style=document.createElement('style');style.textContent=`
+#spcAccountButton{position:fixed;z-index:10001;top:12px;right:286px;border:1px solid #45627f;background:#101c2c;color:#f3f6fa;padding:10px 12px;border-radius:7px;font:600 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spcAccessGate{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:#080d16;color:#eaf2ff;font:14px Inter,system-ui,sans-serif;padding:24px;text-align:center}
+#spcAccessGate a{color:#a5c8ff}
+@media(max-width:800px){#spcAccountButton{right:260px;top:12px;padding:9px 10px;max-width:82px} }
+@media(max-width:520px){#spcAccountButton{right:238px;max-width:58px;font-size:10px}}
+
 #spcNavButton{position:fixed;z-index:10001;top:12px;right:14px;display:flex;align-items:center;gap:9px;border:1px solid #45627f;background:rgba(12,20,31,.97);color:#f3f6fa;padding:10px 13px;border-radius:7px;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 5px 22px #0008;cursor:pointer}
 #spcNavButton .spcHamb{font-size:18px;color:#add6ff}
 #spcNavShade{position:fixed;inset:0;background:rgba(1,5,10,.72);z-index:10002;opacity:0;visibility:hidden;transition:opacity .18s}
@@ -117,7 +147,7 @@ const btn=document.createElement('button');btn.id='spcNavButton';btn.type='butto
 const shade=document.createElement('div');shade.id='spcNavShade';shade.innerHTML='<aside id="spcNavDrawer" role="dialog" aria-modal="true" aria-label="Navigasi terminal"><div class="spcNavHead"><div><div class="spcNavBrand">SEVENPERCENTCOMMUNITY</div><strong>Terminal Navigator</strong></div><button id="spcNavClose" type="button" aria-label="Tutup menu">×</button></div><div class="spcNavSearch"><input id="spcNavQuery" type="search" placeholder="Cari menu atau fitur…" autocomplete="off"></div><div id="spcNavList"></div><div id="spcNavEmpty">Tidak ada menu yang cocok.</div></aside>';document.body.appendChild(shade);
 const list=shade.querySelector('#spcNavList'),query=shade.querySelector('#spcNavQuery'),empty=shade.querySelector('#spcNavEmpty');
 function makeLink(item){const a=document.createElement('a');a.className='spcNavLink'+(item[1].split('#')[0]===current?' active':'');a.href='./'+item[1];a.innerHTML='<span>'+item[0]+'</span><small>'+item[2]+'</small>';return a}
-function render(filter=''){list.innerHTML='';let count=0;groups.forEach(g=>{const matches=g.items.filter(i=>(i[0]+' '+i[1]+' '+i[2]+' '+g.title).toLowerCase().includes(filter.toLowerCase()));if(!matches.length)return;count+=matches.length;const section=document.createElement('section');section.className='spcNavGroup';const h=document.createElement('div');h.className='spcNavGroupTitle';h.textContent=g.title;section.appendChild(h);matches.forEach(i=>section.appendChild(makeLink(i)));list.appendChild(section)});empty.style.display=count?'none':'block'}
+function render(filter=''){list.innerHTML='';let count=0;groups.forEach(g=>{const matches=visibleItems(g).filter(i=>(i[0]+' '+i[1]+' '+i[2]+' '+g.title).toLowerCase().includes(filter.toLowerCase()));if(!matches.length)return;count+=matches.length;const section=document.createElement('section');section.className='spcNavGroup';const h=document.createElement('div');h.className='spcNavGroupTitle';h.textContent=g.title;section.appendChild(h);matches.forEach(i=>section.appendChild(makeLink(i)));list.appendChild(section)});empty.style.display=count?'none':'block'}
 function open(){shade.classList.add('open');document.body.classList.add('spcNavOpen');btn.setAttribute('aria-expanded','true');setTimeout(()=>query.focus(),80)}
 function close(){shade.classList.remove('open');document.body.classList.remove('spcNavOpen');btn.setAttribute('aria-expanded','false');btn.focus()}
 btn.setAttribute('aria-expanded','false');btn.addEventListener('click',open);shade.querySelector('#spcNavClose').addEventListener('click',close);shade.addEventListener('click',e=>{if(e.target===shade)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shade.classList.contains('open'))close()});query.addEventListener('input',()=>render(query.value.trim()));render();
@@ -126,7 +156,7 @@ const side=document.createElement('nav');side.id='spcSideNav';side.setAttribute(
 side.innerHTML='<div class="spcSideBrand">SEVENPERCENT<br><span>TERMINAL MENU</span></div><div class="spcSideSearch"><input id="spcSideQuery" type="search" placeholder="Cari modul…" aria-label="Cari modul"></div><div id="spcSideLinks"></div>';
 document.body.appendChild(side);
 const sideLinks=side.querySelector('#spcSideLinks'),sideQuery=side.querySelector('#spcSideQuery');
-function renderSide(filter=''){sideLinks.innerHTML='';let count=0;groups.forEach(g=>{const matches=g.items.filter(i=>(i[0]+' '+i[1]+' '+i[2]+' '+g.title).toLowerCase().includes(filter.toLowerCase()));if(!matches.length)return;count+=matches.length;const section=document.createElement('section');section.className='spcSideGroup';const h=document.createElement('div');h.className='spcSideGroupTitle';h.textContent=g.title;section.appendChild(h);matches.forEach(i=>{const a=document.createElement('a');a.className='spcSideLink'+(i[1].split('#')[0]===current?' active':'');a.href='./'+i[1];a.textContent=i[0];section.appendChild(a)});sideLinks.appendChild(section)});sideLinks.dataset.count=String(count)}
+function renderSide(filter=''){sideLinks.innerHTML='';let count=0;groups.forEach(g=>{const matches=visibleItems(g).filter(i=>(i[0]+' '+i[1]+' '+i[2]+' '+g.title).toLowerCase().includes(filter.toLowerCase()));if(!matches.length)return;count+=matches.length;const section=document.createElement('section');section.className='spcSideGroup';const h=document.createElement('div');h.className='spcSideGroupTitle';h.textContent=g.title;section.appendChild(h);matches.forEach(i=>{const a=document.createElement('a');a.className='spcSideLink'+(i[1].split('#')[0]===current?' active':'');a.href='./'+i[1];a.textContent=i[0];section.appendChild(a)});sideLinks.appendChild(section)});sideLinks.dataset.count=String(count)}
 sideQuery.addEventListener('input',()=>renderSide(sideQuery.value.trim()));renderSide();
 
 /* Terminal appearance switch — positioned immediately left of the burger menu. */
@@ -148,6 +178,8 @@ html[data-spc-theme="light"] #spcNavQuery,html[data-spc-theme="light"] #spcSideQ
 @media(max-width:520px){#spcThemeToggle{right:132px;top:12px;padding:9px 10px}#spcThemeToggle .spcThemeLabel{display:none}}
 `;
 document.head.appendChild(themeStyle);
+const accountButton=document.createElement('button');accountButton.id='spcAccountButton';accountButton.type='button';accountButton.textContent='Masuk';document.body.appendChild(accountButton);
+accountButton.addEventListener('click',()=>{if(accessRole==='guest')location.href='./member-login.html';else if(confirm('Keluar dari akun SPC?')){localStorage.removeItem(AUTH_STORAGE);localStorage.removeItem('spc_admin_session');location.href='./member-login.html'}});
 const themeButton=document.createElement('button');
 themeButton.id='spcThemeToggle';themeButton.type='button';
 themeButton.innerHTML='<span class="spcThemeIcon" aria-hidden="true">☀</span><span class="spcThemeLabel">Light mode</span>';
@@ -163,6 +195,21 @@ function applyTheme(theme){
 }
 let savedTheme='dark';try{savedTheme=localStorage.getItem('spc-terminal-theme')||'dark'}catch(e){}
 applyTheme(savedTheme);
+function renderAccessMenus(){
+ render(query.value.trim());renderSide(sideQuery.value.trim());
+ if(accessRole==='guest'){accountButton.textContent='Masuk';}
+ else{accountButton.textContent=(accessRole==='admin'?'Admin · ':'Member · ')+(accessUser?.email||'Akun');}
+}
+(async()=>{
+ await resolveAccess();
+ renderAccessMenus();
+ if(current!=='member-login.html'&&current!=='ai-login.html'&&accessRole==='guest'){
+  location.replace('./member-login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'));return;
+ }
+ if(ADMIN_ONLY.has(current)&&accessRole!=='admin'){
+  document.body.innerHTML='<main style="max-width:620px;margin:12vh auto;padding:28px;color:#eaf2ff;font:15px/1.6 Inter,system-ui,sans-serif"><h1>Akses khusus admin</h1><p>Halaman ini hanya tersedia untuk akun administrator SevenPercentCommunity.</p><a href="./index.html" style="color:#a5c8ff">Kembali ke Market Overview</a></main>';
+ }
+})();
 themeButton.addEventListener('click',()=>applyTheme(document.documentElement.dataset.spcTheme==='light'?'dark':'light'));
 if(current!=='ai-settings'){const aiScript=document.createElement('script');aiScript.src='./ai-assistant.js?v=20261023-gemini-nav-fix-1';document.head.appendChild(aiScript);}
 if(current==='index.html'){const hub=document.getElementById('spcModuleHub');if(hub)hub.remove();}
