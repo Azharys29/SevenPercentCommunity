@@ -55,7 +55,8 @@ const SUPABASE_URL='https://njghchwtcyoieymkodzj.supabase.co';
 const SUPABASE_KEY='sb_publishable_PqtSIs0LASiKcUjW8P3cJw_W27mGAoJ';
 const AUTH_STORAGE='sb-njghchwtcyoieymkodzj-auth-token';
 let accessRole='guest',accessUser=null,accessReady=false;
-function allowed(item){return accessRole==='admin'||!ADMIN_ONLY.has(item[1].split('#')[0]);}
+const ADMIN_ONLY_LABELS=new Set(['Gemini AI Research']);
+function allowed(item){return accessRole==='admin'||(!ADMIN_ONLY.has(item[1].split('#')[0])&&!ADMIN_ONLY_LABELS.has(item[0]));}
 function visibleItems(group){return group.items.filter(allowed);}
 async function resolveAccess(){
  let session=null;
