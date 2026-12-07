@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masuk — SevenPercentCommunity</title><link rel="stylesheet" href="./ui.css"><link rel="stylesheet" href="./command-center-theme.css"><style>
+*{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;background:#080d16;color:#eef4ff;font:15px/1.6 Inter,system-ui,sans-serif}.auth{width:min(480px,calc(100% - 28px));padding:28px;border:1px solid #34465f;border-radius:16px;background:#101827;box-shadow:0 24px 70px #0006}.eyebrow{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a78bfa}h1{margin:10px 0 4px;font-size:30px}.muted{color:#9caec5;margin:0 0 22px}.field{display:block;margin:14px 0}.field span{display:block;margin-bottom:6px;color:#c8d5e5;font-size:13px}.field input{width:100%;padding:12px;border:1px solid #3a4d67;border-radius:8px;background:#080f1b;color:#fff;font:inherit}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{padding:11px 16px;border:1px solid #526581;border-radius:8px;background:#1a2940;color:#fff;font:600 13px Inter,system-ui;cursor:pointer}.actions button.primary{background:#6d5ce7;border-color:#8b7cf6}.actions button:disabled{opacity:.6;cursor:wait}.status{min-height:24px;margin-top:14px;color:#b9c9df;font-size:13px;overflow-wrap:anywhere}.foot{margin-top:20px;color:#8293aa;font-size:12px}.foot a{color:#c4b5fd}
+</style></head><body><main class="auth"><div class="eyebrow">SEVENPERCENTCOMMUNITY / MEMBER ACCESS</div><h1>Masuk ke SPC Terminal</h1><p class="muted">Gunakan akun member untuk mengakses riset, screener, dan fitur terminal. Akun administrator otomatis mendapatkan seluruh akses.</p>
+<form id="form"><label class="field"><span>Email</span><input id="email" type="email" autocomplete="username" required></label><label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" minlength="6" required></label><div class="actions"><button class="primary" id="login" type="submit">Masuk</button><button id="signup" type="button">Daftar sebagai member</button></div></form><div id="status" class="status" role="status"></div><div class="foot">Akses admin ditentukan oleh verifikasi Supabase, bukan pilihan role saat pendaftaran. <br><a href="./index.html">Kembali ke terminal</a></div></main>
+<script>
+(()=>{'use strict';
+const URL='https://njghchwtcyoieymkodzj.supabase.co',KEY='sb_publishable_PqtSIs0LASiKcUjW8P3cJw_W27mGAoJ',STORAGE='sb-njghchwtcyoieymkodzj-auth-token';
+const $=id=>document.getElementById(id),status=t=>$('status').textContent=t;
+async function request(path,body){const r=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||d.error_description||d.error||('HTTP '+r.status));return d}
+async function enter(session){
+ if(!session?.access_token){status('Pendaftaran diterima. Jika verifikasi email aktif, buka email verifikasi lalu masuk.');return}
+ localStorage.setItem(STORAGE,JSON.stringify(session));
+ const h={'apikey':KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'};
+ const userRes=await fetch(URL+'/auth/v1/user',{headers:h});if(!userRes.ok)throw new Error('Sesi belum dapat diverifikasi.');
+ const user=await userRes.json();
+ const roleRes=await fetch(URL+'/rest/v1/rpc/is_recommendation_admin',{method:'POST',headers:h,body:'{}'});
+ const isAdmin=roleRes.ok&&(await roleRes.json())===true;
+ if(isAdmin)localStorage.setItem('spc_admin_session',JSON.stringify(session));else localStorage.removeItem('spc_admin_session');
+ status('Berhasil masuk sebagai '+(isAdmin?'ADMIN':'MEMBER')+'. Mengarahkan ke terminal…');
+ const next=new URLSearchParams(location.search).get('next')||'index.html';
+ const safe=/^[a-z0-9-]+\.html$/i.test(next)?next:'index.html';
+ setTimeout(()=>location.replace('./'+safe),500);
+}
+$('form').addEventListener('submit',async e=>{e.preventDefault();$('login').disabled=true;status('Memverifikasi akun…');try{const d=await request('token?grant_type=password',{email:$('email').value.trim(),password:$('password').value});await enter(d)}catch(err){status('Login gagal: '+err.message)}finally{$('login').disabled=false}});
+$('signup').addEventListener('click',async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){status('Isi email valid dan password minimal 6 karakter.');return}$('signup').disabled=true;status('Mendaftarkan akun member…');try{const d=await request('signup',{email,password});if(d.access_token)await enter(d);else status('Pendaftaran diterima. Jika verifikasi email aktif, buka email verifikasi terlebih dahulu, kemudian masuk.')}catch(err){status('Pendaftaran gagal: '+err.message)}finally{$('signup').disabled=false}});
+try{const s=JSON.parse(localStorage.getItem(STORAGE)||'null');if(s?.access_token)status('Sesi sebelumnya terdeteksi. Silakan tekan Masuk untuk memverifikasi ulang.')}catch(_){}
+})();
+</script></body></html>
