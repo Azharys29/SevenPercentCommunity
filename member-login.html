@@ -9,7 +9,7 @@ const URL='https://njghchwtcyoieymkodzj.supabase.co',KEY='sb_publishable_PqtSIs0
 const $=id=>document.getElementById(id),status=t=>$('status').textContent=t;
 async function request(path,body){const r=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.msg||d.message||d.error_description||d.error||('HTTP '+r.status));return d}
 async function enter(session){
- if(!session?.access_token){status('Pendaftaran diterima. Jika verifikasi email aktif, buka email verifikasi lalu masuk.');return}
+ if(!session?.access_token){status('Pendaftaran diterima. Akun akan menunggu persetujuan administrator sebelum dapat mengakses terminal.');return}
  localStorage.setItem(STORAGE,JSON.stringify(session));
  const h={'apikey':KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':'application/json'};
  const userRes=await fetch(URL+'/auth/v1/user',{headers:h});if(!userRes.ok)throw new Error('Sesi belum dapat diverifikasi.');
@@ -18,7 +18,7 @@ async function enter(session){
  const isAdmin=roleRes.ok&&(await roleRes.json())===true;
  const approvalRes=await fetch(URL+'/rest/v1/rpc/is_spc_member_approved',{method:'POST',headers:h,body:'{}'});
  const approved=approvalRes.ok&&(await approvalRes.json())===true;
- if(!approved){localStorage.removeItem(STORAGE);localStorage.removeItem('spc_admin_session');status('Pendaftaran berhasil, tetapi akun masih menunggu persetujuan administrator. Silakan coba masuk kembali setelah disetujui.');return}
+ if(!approved){localStorage.removeItem(STORAGE);localStorage.removeItem('spc_admin_session');status('Akun belum aktif, masih menunggu persetujuan, atau masa aktifnya telah berakhir. Silakan hubungi administrator SPC.');return}
  if(isAdmin)localStorage.setItem('spc_admin_session',JSON.stringify(session));else localStorage.removeItem('spc_admin_session');
  status('Berhasil masuk sebagai '+(isAdmin?'ADMIN':'MEMBER')+'. Mengarahkan ke terminal…');
  const next=new URLSearchParams(location.search).get('next')||'index.html';
