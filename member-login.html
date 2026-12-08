@@ -16,6 +16,9 @@ async function enter(session){
  const user=await userRes.json();
  const roleRes=await fetch(URL+'/rest/v1/rpc/is_recommendation_admin',{method:'POST',headers:h,body:'{}'});
  const isAdmin=roleRes.ok&&(await roleRes.json())===true;
+ const approvalRes=await fetch(URL+'/rest/v1/rpc/is_spc_member_approved',{method:'POST',headers:h,body:'{}'});
+ const approved=approvalRes.ok&&(await approvalRes.json())===true;
+ if(!approved){localStorage.removeItem(STORAGE);localStorage.removeItem('spc_admin_session');status('Pendaftaran berhasil, tetapi akun masih menunggu persetujuan administrator. Silakan coba masuk kembali setelah disetujui.');return}
  if(isAdmin)localStorage.setItem('spc_admin_session',JSON.stringify(session));else localStorage.removeItem('spc_admin_session');
  status('Berhasil masuk sebagai '+(isAdmin?'ADMIN':'MEMBER')+'. Mengarahkan ke terminal…');
  const next=new URLSearchParams(location.search).get('next')||'index.html';
