@@ -3,7 +3,15 @@
 <title>Admin Rekomendasi — SevenPercentCommunity</title>
 <style>
 :root{--bg:#090D13;--panel:#0F151D;--panel2:#141C26;--line:#2E4A68;--tx:#F3F6FA;--tx2:#A3ADBC;--tx3:#7C879A;--ice:#85B7EB;--cream:#F2EBDD;--bad:#d99}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;border-bottom:1px solid #1B2836;padding-bottom:16px}.brand{color:var(--ice);font:12px monospace;letter-spacing:.12em}.nav a{color:var(--tx2);text-decoration:none;margin-left:14px}.panel{margin-top:28px;border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:5px}h1{color:var(--cream);font-size:34px}h2{font-size:20px;color:var(--cream)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--tx3);font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:9px;border-radius:4px}.field textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--tx);padding:9px 13px;border-radius:4px;cursor:pointer}.btn.pri{background:var(--ice);border-color:var(--ice);color:#08101A;font-weight:700}.msg{margin:10px 0;color:var(--tx2)}.error{color:var(--bad)}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #1B2836;font-size:13px}th{color:var(--tx3)}.hidden{display:none}.login{max-width:460px;margin:50px auto}.hint{color:var(--tx3);font-size:12px} @media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}table{font-size:11px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,sans-serif}.wrap{max-width:1000px;margin:auto;padding:22px 18px 50px}.top{display:flex;justify-content:space-between;border-bottom:1px solid #1B2836;padding-bottom:16px}.brand{color:var(--ice);font:12px monospace;letter-spacing:.12em}.nav a{color:var(--tx2);text-decoration:none;margin-left:14px}.panel{margin-top:28px;border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:5px}h1{color:var(--cream);font-size:34px}h2{font-size:20px;color:var(--cream)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--tx3);font-size:12px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);padding:9px;border-radius:4px}.field textarea{min-height:100px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--tx);padding:9px 13px;border-radius:4px;cursor:pointer}.btn.pri{background:var(--ice);border-color:var(--ice);color:#08101A;font-weight:700}.msg{margin:10px 0;color:var(--tx2)}.error{color:var(--bad)}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #1B2836;font-size:13px}th{color:var(--tx3)}.hidden{display:none}.login{max-width:460px;margin:50px auto}.hint{color:var(--tx3);font-size:12px}
+.member-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.member-kpis>div{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:12px}
+.member-kpis small{display:block;color:var(--tx3);font-size:11px}.member-kpis b{display:block;font-size:24px;margin-top:5px;color:var(--cream)}
+.member-actions{min-width:210px;display:grid;grid-template-columns:1fr auto;gap:6px}
+.member-actions select,.member-actions input{min-width:0;width:100%;padding:7px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:4px}
+.member-actions .custom-date{grid-column:1/-1}.member-actions .btn{grid-column:1/-1}
+.member-state{font-weight:700}.member-state.active{color:#75d6a6}.member-state.expiring{color:#f0c36b}.member-state.expired,.member-state.inactive,.member-state.rejected{color:#e58b8b}.member-state.pending{color:#85b7eb}
+@media(max-width:760px){.member-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#memberApprovalPanel table{min-width:820px}} @media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}table{font-size:11px}}
 <style id="compact-menu-style">.menu-wrap{position:relative;display:flex;align-items:center;gap:12px;margin-left:auto}.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid var(--line,#2E4A68);background:var(--panel2,#141C26);color:var(--tx,#F3F6FA);padding:8px 13px;border-radius:4px;font-size:13px;font-weight:600}.menu summary::-webkit-details-marker{display:none}.menu summary:hover{border-color:var(--ice,#85B7EB)}.menu-panel{position:absolute;left:50%;right:auto;top:calc(100% + 8px);transform:translateX(-50%);z-index:1000;min-width:220px;padding:7px;border:1px solid var(--line,#2E4A68);background:var(--panel,#0F151D);box-shadow:0 14px 35px rgba(0,0,0,.35);border-radius:4px}.menu-panel a{display:block!important;margin:0!important;padding:9px 11px;color:var(--tx2,#A3ADBC)!important;text-decoration:none!important;border-radius:3px;white-space:nowrap}.menu-panel a:hover{background:var(--panel2,#141C26);color:var(--tx,#F3F6FA)!important}@media(max-width:700px){.menu-panel{min-width:210px}}</style></style><link rel="stylesheet" href="./ui.css">
 </head><body><div class="wrap">
 <header class="top"><div class="brand">SEVENPERCENTCOMMUNITY · ADMIN</div><nav class="menu-wrap"><details class="menu"><summary>☰ Menu</summary><div class="menu-panel"><a href="./index.html">Screener</a><a href="./fundamental.html">Fundamental</a><a href="./teknikal.html">Technical</a><a href="./market-intelligence.html">Market Intelligence</a><a href="./recommendations.html">Recommendations</a><a href="./admin.html">Admin</a></div></details></nav></header>
@@ -21,9 +29,13 @@
 <div class="field full"><label>Keterangan</label><textarea id="notes" placeholder="Contoh: breakout resistance + volume meningkat..."></textarea></div>
 </div><div class="actions"><button class="btn pri" type="submit">Simpan Rekomendasi</button><button class="btn" type="button" id="cancel">Reset</button></div><div id="formMsg" class="msg"></div></form></div>
 <div class="panel" id="memberApprovalPanel">
- <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin-bottom:4px">Member Management</h2><div class="hint">Tinjau pendaftaran dan setujui akses member ke terminal SPC.</div></div><button class="btn" id="refreshMembers" type="button">Refresh</button></div>
- <div id="memberMsg" class="msg">Memuat pendaftaran…</div>
- <div style="overflow:auto"><table><thead><tr><th>Email</th><th>Tanggal daftar</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin-bottom:4px">Member Management</h2><div class="hint">Persetujuan pendaftaran, masa aktif, perpanjangan, dan penonaktifan akun member.</div></div><button class="btn" id="refreshMembers" type="button">Refresh</button></div>
+ <div class="member-kpis" id="memberKpis">
+  <div><small>Menunggu approval</small><b id="mPending">0</b></div><div><small>Aktif</small><b id="mActive">0</b></div><div><small>Segera berakhir · 14 hari</small><b id="mExpiring">0</b></div><div><small>Kedaluwarsa</small><b id="mExpired">0</b></div>
+ </div>
+ <div id="memberMsg" class="msg">Memuat data member…</div>
+ <div class="hint">Masa aktif dihitung sejak admin mengaktifkan akun. Member yang melewati tanggal berakhir otomatis kehilangan akses terminal, meskipun status administrasinya belum diubah.</div>
+ <div style="overflow:auto"><table><thead><tr><th>Email</th><th>Tanggal daftar</th><th>Status akses</th><th>Masa aktif sampai</th><th>Sisa hari</th><th>Pengaturan & aksi</th></tr></thead><tbody id="memberRows"></tbody></table></div>
 </div>
 <div class="panel"><h2>Rekomendasi Tersimpan</h2><div id="tableMsg" class="msg"></div><div style="overflow:auto"><table><thead><tr><th>Ticker</th><th>Entry</th><th>TP1</th><th>TP2</th><th>SL</th><th>Auto Status</th><th>Harga</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </section></div>
@@ -89,36 +101,66 @@ $('#form').onsubmit=async e=>{
   await api(path,opts,accessToken);msg($('#formMsg'),'Tersimpan.');reset();await load();
  }catch(e){msg($('#formMsg'),'Gagal menyimpan: '+e.message,true)}
 };
+function fmtDate(value){return value?new Date(value).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'—'}
+function escapeHtml(value){return String(value??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function memberTermControls(x){
+ const term=x.duration_months?String(x.duration_months):'1';
+ return '<div class="member-actions"><select data-term="'+x.user_id+'"><option value="1" '+(term==='1'?'selected':'')+'>1 bulan</option><option value="3" '+(term==='3'?'selected':'')+'>3 bulan</option><option value="6" '+(term==='6'?'selected':'')+'>6 bulan</option><option value="12" '+(term==='12'?'selected':'')+'>12 bulan</option><option value="custom">Custom</option></select><input class="custom-date" data-custom-date="'+x.user_id+'" type="date" min="'+new Date().toISOString().slice(0,10)+'" style="display:none"><button class="btn pri" data-activate="'+x.user_id+'">'+(x.access_state==='pending'?'Approve & Aktifkan':x.access_state==='active'||x.access_state==='expiring'?'Simpan / Perpanjang':'Aktifkan kembali')+'</button>'+(x.is_active&&x.access_state!=='pending'?'<button class="btn" data-deactivate="'+x.user_id+'">Nonaktifkan</button>':'')+'</div>';
+}
 async function loadMembers(){
  try{
   const rows=await api('/rest/v1/rpc/admin_list_member_applications',{method:'POST',body:'{}'},accessToken);
-  const pending=rows.filter(x=>x.approval_status==='pending');
+  const count=k=>rows.filter(x=>x.access_state===k).length;
+  $('#mPending').textContent=count('pending');
+  $('#mActive').textContent=count('active');
+  $('#mExpiring').textContent=count('expiring');
+  $('#mExpired').textContent=count('expired');
   $('#memberRows').innerHTML=rows.map(x=>{
-   const date=x.created_at?new Date(x.created_at).toLocaleString('id-ID'):'-';
-   const status=x.approval_status==='pending'?'Menunggu':x.approval_status==='approved'?'Disetujui':'Ditolak';
-   const action=x.approval_status==='pending'
-    ? '<button class="btn pri" data-approve="'+x.user_id+'">Approve</button> <button class="btn" data-reject="'+x.user_id+'">Tolak</button>'
-    : x.approval_status==='rejected'
-      ? '<button class="btn pri" data-approve="'+x.user_id+'">Setujui</button>'
-      : '<button class="btn" data-reject="'+x.user_id+'">Cabut akses</button>';
-   return '<tr><td>'+String(x.email||'-').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+date+'</td><td>'+status+'</td><td>'+action+'</td></tr>';
-  }).join('')||'<tr><td colspan="4">Belum ada pendaftaran member.</td></tr>';
-  msg($('#memberMsg'),pending.length+' pendaftaran menunggu persetujuan.');
+   const stateLabels={pending:'Menunggu approval',approved:'Disetujui',active:'Aktif',expiring:'Segera berakhir',expired:'Kedaluwarsa · akses diblokir',inactive:'Nonaktif',rejected:'Ditolak'};
+   const state=x.access_state||x.approval_status;
+   const days=x.days_remaining===null?'—':state==='expired'?'0 hari':x.days_remaining+' hari';
+   const expiry=x.expires_at?fmtDate(x.expires_at):'Belum ditentukan';
+   return '<tr><td>'+escapeHtml(x.email)+'</td><td>'+fmtDate(x.created_at)+'</td><td><span class="member-state '+state+'">'+(stateLabels[state]||state)+'</span></td><td>'+expiry+'</td><td>'+days+'</td><td>'+memberTermControls(x)+'</td></tr>';
+  }).join('')||'<tr><td colspan="6">Belum ada pendaftaran member.</td></tr>';
+  msg($('#memberMsg'),count('pending')+' menunggu approval · '+count('expiring')+' segera berakhir · '+count('expired')+' kedaluwarsa.');
  }catch(e){msg($('#memberMsg'),'Gagal memuat member: '+e.message,true)}
 }
-async function setMemberApproval(userId,approve){
- const promptText=approve?'Setujui akun ini agar dapat mengakses terminal?':'Tolak atau cabut akses akun ini?';
- if(!confirm(promptText))return;
+async function activateMember(userId){
+ const term=$('[data-term="'+userId+'"]')?.value||'1';
+ let payload={p_user_id:userId,p_duration_months:Number(term),p_custom_expires_at:null};
+ if(term==='custom'){
+  const date=$('[data-custom-date="'+userId+'"]')?.value;
+  if(!date){msg($('#memberMsg'),'Pilih tanggal berakhir untuk masa aktif Custom.',true);return}
+  payload={p_user_id:userId,p_duration_months:null,p_custom_expires_at:date+'T23:59:59'};
+ }
+ const actionText=rowsafe=term==='custom'?'tanggal '+payload.p_custom_expires_at.slice(0,10):term+' bulan';
+ if(!confirm('Aktifkan/perpanjang member selama '+actionText+' sejak sekarang?'))return;
  try{
-  await api('/rest/v1/rpc/admin_set_member_approval',{method:'POST',body:JSON.stringify({p_user_id:userId,p_approve:approve,p_reason:approve?null:'Ditolak oleh administrator'})},accessToken);
-  msg($('#memberMsg'),approve?'Member berhasil disetujui.':'Akses member berhasil ditolak/dicabut.');
-  await loadMembers();
- }catch(e){msg($('#memberMsg'),'Gagal memperbarui akses: '+e.message,true)}
+  await api('/rest/v1/rpc/admin_set_member_term',{method:'POST',body:JSON.stringify(payload)},accessToken);
+  msg($('#memberMsg'),'Masa aktif member berhasil disimpan.');await loadMembers();
+ }catch(e){msg($('#memberMsg'),'Gagal mengatur masa aktif: '+e.message,true)}
 }
+async function deactivateMember(userId){
+ if(!confirm('Nonaktifkan akun ini? Member tidak dapat mengakses terminal sampai diaktifkan kembali.'))return;
+ try{await api('/rest/v1/rpc/admin_deactivate_member',{method:'POST',body:JSON.stringify({p_user_id:userId})},accessToken);msg($('#memberMsg'),'Akun member berhasil dinonaktifkan.');await loadMembers()}
+ catch(e){msg($('#memberMsg'),'Gagal menonaktifkan akun: '+e.message,true)}
+}
+async function rejectMember(userId){
+ if(!confirm('Tolak pendaftaran member ini?'))return;
+ try{await api('/rest/v1/rpc/admin_set_member_approval',{method:'POST',body:JSON.stringify({p_user_id:userId,p_approve:false,p_reason:'Ditolak oleh administrator'})},accessToken);msg($('#memberMsg'),'Pendaftaran ditolak.');await loadMembers()}
+ catch(e){msg($('#memberMsg'),'Gagal menolak pendaftaran: '+e.message,true)}
+}
+$('#memberRows').addEventListener('change',e=>{
+ if(e.target.matches('[data-term]')){
+  const date=$('[data-custom-date="'+e.target.dataset.term+'"]');
+  if(date)date.style.display=e.target.value==='custom'?'block':'none';
+ }
+});
 $('#memberRows').addEventListener('click',e=>{
- const approve=e.target.closest('[data-approve]'),reject=e.target.closest('[data-reject]');
- if(approve)setMemberApproval(approve.dataset.approve,true);
- if(reject)setMemberApproval(reject.dataset.reject,false);
+ const activate=e.target.closest('[data-activate]'),deactivate=e.target.closest('[data-deactivate]'),reject=e.target.closest('[data-reject]');
+ if(activate)activateMember(activate.dataset.activate);
+ if(deactivate)deactivateMember(deactivate.dataset.deactivate);
+ if(reject)rejectMember(reject.dataset.reject);
 });
 $('#refreshMembers').addEventListener('click',loadMembers);
 async function load(){
