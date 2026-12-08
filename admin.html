@@ -133,7 +133,7 @@ async function activateMember(userId){
   if(!date){msg($('#memberMsg'),'Pilih tanggal berakhir untuk masa aktif Custom.',true);return}
   payload={p_user_id:userId,p_duration_months:null,p_custom_expires_at:date+'T23:59:59'};
  }
- const actionText=rowsafe=term==='custom'?'tanggal '+payload.p_custom_expires_at.slice(0,10):term+' bulan';
+ const actionText=term==='custom'?'tanggal '+payload.p_custom_expires_at.slice(0,10):term+' bulan';
  if(!confirm('Aktifkan/perpanjang member selama '+actionText+' sejak sekarang?'))return;
  try{
   await api('/rest/v1/rpc/admin_set_member_term',{method:'POST',body:JSON.stringify(payload)},accessToken);
