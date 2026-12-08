@@ -20,6 +20,11 @@
 <div class="field"><label>Stop Loss</label><input id="stop_loss" type="number" step="any" min="0.01" required></div>
 <div class="field full"><label>Keterangan</label><textarea id="notes" placeholder="Contoh: breakout resistance + volume meningkat..."></textarea></div>
 </div><div class="actions"><button class="btn pri" type="submit">Simpan Rekomendasi</button><button class="btn" type="button" id="cancel">Reset</button></div><div id="formMsg" class="msg"></div></form></div>
+<div class="panel" id="memberApprovalPanel">
+ <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin-bottom:4px">Member Management</h2><div class="hint">Tinjau pendaftaran dan setujui akses member ke terminal SPC.</div></div><button class="btn" id="refreshMembers" type="button">Refresh</button></div>
+ <div id="memberMsg" class="msg">Memuat pendaftaran…</div>
+ <div style="overflow:auto"><table><thead><tr><th>Email</th><th>Tanggal daftar</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+</div>
 <div class="panel"><h2>Rekomendasi Tersimpan</h2><div id="tableMsg" class="msg"></div><div style="overflow:auto"><table><thead><tr><th>Ticker</th><th>Entry</th><th>TP1</th><th>TP2</th><th>SL</th><th>Auto Status</th><th>Harga</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </section></div>
 <script>
@@ -41,7 +46,7 @@ async function check(){
   const s=JSON.parse(raw); accessToken=s.access_token;
   const user=await api('/auth/v1/user',{method:'GET'},accessToken);
   const isAdmin=await api('/rest/v1/rpc/is_recommendation_admin',{method:'POST',body:'{}'},accessToken);
-  if(isAdmin===true){current=user;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');await load()}
+  if(isAdmin===true){current=user;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');await loadMembers();await load()}
   else{logoutLocal();msg($('#loginMsg'),'Akun ini belum terdaftar sebagai admin.',true)}
  }catch(e){logoutLocal();msg($('#loginMsg'),'Sesi tidak valid. Silakan login kembali. '+e.message,true)}
 }
@@ -84,6 +89,38 @@ $('#form').onsubmit=async e=>{
   await api(path,opts,accessToken);msg($('#formMsg'),'Tersimpan.');reset();await load();
  }catch(e){msg($('#formMsg'),'Gagal menyimpan: '+e.message,true)}
 };
+async function loadMembers(){
+ try{
+  const rows=await api('/rest/v1/rpc/admin_list_member_applications',{method:'POST',body:'{}'},accessToken);
+  const pending=rows.filter(x=>x.approval_status==='pending');
+  $('#memberRows').innerHTML=rows.map(x=>{
+   const date=x.created_at?new Date(x.created_at).toLocaleString('id-ID'):'-';
+   const status=x.approval_status==='pending'?'Menunggu':x.approval_status==='approved'?'Disetujui':'Ditolak';
+   const action=x.approval_status==='pending'
+    ? '<button class="btn pri" data-approve="'+x.user_id+'">Approve</button> <button class="btn" data-reject="'+x.user_id+'">Tolak</button>'
+    : x.approval_status==='rejected'
+      ? '<button class="btn pri" data-approve="'+x.user_id+'">Setujui</button>'
+      : '<button class="btn" data-reject="'+x.user_id+'">Cabut akses</button>';
+   return '<tr><td>'+String(x.email||'-').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td><td>'+date+'</td><td>'+status+'</td><td>'+action+'</td></tr>';
+  }).join('')||'<tr><td colspan="4">Belum ada pendaftaran member.</td></tr>';
+  msg($('#memberMsg'),pending.length+' pendaftaran menunggu persetujuan.');
+ }catch(e){msg($('#memberMsg'),'Gagal memuat member: '+e.message,true)}
+}
+async function setMemberApproval(userId,approve){
+ const promptText=approve?'Setujui akun ini agar dapat mengakses terminal?':'Tolak atau cabut akses akun ini?';
+ if(!confirm(promptText))return;
+ try{
+  await api('/rest/v1/rpc/admin_set_member_approval',{method:'POST',body:JSON.stringify({p_user_id:userId,p_approve:approve,p_reason:approve?null:'Ditolak oleh administrator'})},accessToken);
+  msg($('#memberMsg'),approve?'Member berhasil disetujui.':'Akses member berhasil ditolak/dicabut.');
+  await loadMembers();
+ }catch(e){msg($('#memberMsg'),'Gagal memperbarui akses: '+e.message,true)}
+}
+$('#memberRows').addEventListener('click',e=>{
+ const approve=e.target.closest('[data-approve]'),reject=e.target.closest('[data-reject]');
+ if(approve)setMemberApproval(approve.dataset.approve,true);
+ if(reject)setMemberApproval(reject.dataset.reject,false);
+});
+$('#refreshMembers').addEventListener('click',loadMembers);
 async function load(){
  try{
   const data=await api('/rest/v1/recommendations?select=*&order=created_at.desc',{},accessToken);
