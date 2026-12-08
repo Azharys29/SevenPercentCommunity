@@ -70,7 +70,12 @@ async function resolveAccess(){
   const roleRes=await fetch(SUPABASE_URL+'/rest/v1/rpc/is_recommendation_admin',{method:'POST',headers,body:'{}'});
   accessRole=roleRes.ok&&(await roleRes.json())===true?'admin':'member';
   if(accessRole==='admin')localStorage.setItem('spc_admin_session',JSON.stringify(session));
-  else localStorage.removeItem('spc_admin_session');
+  else{
+   localStorage.removeItem('spc_admin_session');
+   const approvalRes=await fetch(SUPABASE_URL+'/rest/v1/rpc/is_spc_member_approved',{method:'POST',headers,body:'{}'});
+   const approved=approvalRes.ok&&(await approvalRes.json())===true;
+   if(!approved){accessRole='guest';localStorage.removeItem(AUTH_STORAGE)}
+  }
  }catch(e){accessRole='guest';accessUser=null}
  accessReady=true;
 }
