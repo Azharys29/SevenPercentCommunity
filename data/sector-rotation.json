@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-15T21:45:00.700836+00:00",
-  "asof": "2026-12-15",
+  "generated": "2026-12-16T08:51:47.510075+00:00",
+  "asof": "2026-12-16",
   "universe": "KOMPAS100",
   "sector_count": 10,
-  "baseline_median_score": -36.16,
+  "baseline_median_score": -44.94,
   "methodology": {
     "score": "rata-rata Technical Score saham dalam sektor",
     "acceleration": "rata-rata perubahan Technical Score harian",
@@ -14,80 +14,80 @@
     {
       "sector": "Consumer Cyclicals",
       "count": 9,
-      "avg_score": -16.98,
-      "median_score": -14.52,
-      "avg_score_delta": 0.69,
+      "avg_score": -15.37,
+      "median_score": -33.24,
+      "avg_score_delta": 1.61,
       "breadth": -33.3,
-      "bullish": 1,
-      "neutral": 4,
-      "bearish": 4,
-      "bullish_pct": 11.1,
-      "bearish_pct": 44.4,
+      "bullish": 2,
+      "neutral": 2,
+      "bearish": 5,
+      "bullish_pct": 22.2,
+      "bearish_pct": 55.6,
       "stocks": [
         {
           "ticker": "ACES",
-          "score": 82.83,
+          "score": 75.84,
           "signal": "Bullish",
-          "score_delta": 51.81
+          "score_delta": -6.99
         },
         {
           "ticker": "MINA",
-          "score": 20.06,
-          "signal": "Neutral",
-          "score_delta": 11.05
-        },
-        {
-          "ticker": "HRTA",
-          "score": 1.77,
-          "signal": "Neutral",
-          "score_delta": 6.19
-        },
-        {
-          "ticker": "MAPA",
-          "score": -12.11,
-          "signal": "Neutral",
-          "score_delta": -38.06
+          "score": 50.35,
+          "signal": "Bullish",
+          "score_delta": 30.29
         },
         {
           "ticker": "MAPI",
-          "score": -14.52,
+          "score": -2.23,
           "signal": "Neutral",
-          "score_delta": -9.52
+          "score_delta": 12.29
         },
         {
           "ticker": "KPIG",
-          "score": -25.06,
-          "signal": "Bearish",
-          "score_delta": -1.17
+          "score": -7.61,
+          "signal": "Neutral",
+          "score_delta": 17.45
         },
         {
           "ticker": "BUVA",
-          "score": -45.18,
+          "score": -33.24,
           "signal": "Bearish",
-          "score_delta": -10.86
+          "score_delta": 11.94
         },
         {
-          "ticker": "WIFI",
-          "score": -70.28,
+          "ticker": "HRTA",
+          "score": -35.31,
           "signal": "Bearish",
-          "score_delta": 9.99
+          "score_delta": -37.08
+        },
+        {
+          "ticker": "MAPA",
+          "score": -46.15,
+          "signal": "Bearish",
+          "score_delta": -34.04
         },
         {
           "ticker": "SCMA",
-          "score": -90.31,
+          "score": -70.0,
           "signal": "Bearish",
-          "score_delta": -13.25
+          "score_delta": 20.31
+        },
+        {
+          "ticker": "WIFI",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": 0.28
         }
       ],
       "phase": "Leading",
-      "relative_score": 19.18
+      "relative_score": 29.57
     },
     {
       "sector": "Industrials",
       "count": 5,
-      "avg_score": -18.94,
-      "median_score": -1.21,
-      "avg_score_delta": 6.12,
+      "avg_score": -16.82,
+      "median_score": -40.29,
+      "avg_score_delta": 2.12,
       "breadth": -20.0,
       "bullish": 1,
       "neutral": 2,
@@ -96,104 +96,45 @@
       "bearish_pct": 40.0,
       "stocks": [
         {
-          "ticker": "UNTR",
-          "score": 47.44,
+          "ticker": "IMPC",
+          "score": 44.05,
           "signal": "Bullish",
-          "score_delta": -2.24
+          "score_delta": 38.99
         },
         {
-          "ticker": "IMPC",
-          "score": 5.06,
+          "ticker": "UNTR",
+          "score": 22.02,
           "signal": "Neutral",
-          "score_delta": 38.53
+          "score_delta": -25.42
         },
         {
           "ticker": "ASII",
-          "score": -1.21,
+          "score": -40.29,
           "signal": "Neutral",
-          "score_delta": -1.99
+          "score_delta": -39.08
         },
         {
           "ticker": "SMIL",
-          "score": -64.79,
+          "score": -41.24,
           "signal": "Bearish",
-          "score_delta": -3.54
+          "score_delta": 23.55
         },
         {
           "ticker": "BNBR",
-          "score": -81.21,
+          "score": -68.65,
           "signal": "Bearish",
-          "score_delta": -0.18
+          "score_delta": 12.56
         }
       ],
       "phase": "Leading",
-      "relative_score": 17.21
-    },
-    {
-      "sector": "Property",
-      "count": 7,
-      "avg_score": -40.08,
-      "median_score": -33.25,
-      "avg_score_delta": 4.1,
-      "breadth": -71.4,
-      "bullish": 0,
-      "neutral": 2,
-      "bearish": 5,
-      "bullish_pct": 0.0,
-      "bearish_pct": 71.4,
-      "stocks": [
-        {
-          "ticker": "PWON",
-          "score": -0.04,
-          "signal": "Neutral",
-          "score_delta": -3.49
-        },
-        {
-          "ticker": "CTRA",
-          "score": -19.99,
-          "signal": "Neutral",
-          "score_delta": 17.97
-        },
-        {
-          "ticker": "CBDK",
-          "score": -30.75,
-          "signal": "Bearish",
-          "score_delta": 0.0
-        },
-        {
-          "ticker": "BSDE",
-          "score": -33.25,
-          "signal": "Bearish",
-          "score_delta": 0.0
-        },
-        {
-          "ticker": "SMRA",
-          "score": -41.36,
-          "signal": "Bearish",
-          "score_delta": 22.27
-        },
-        {
-          "ticker": "KIJA",
-          "score": -77.49,
-          "signal": "Bearish",
-          "score_delta": -16.91
-        },
-        {
-          "ticker": "BKSL",
-          "score": -77.68,
-          "signal": "Bearish",
-          "score_delta": 8.83
-        }
-      ],
-      "phase": "Improving",
-      "relative_score": -3.92
+      "relative_score": 28.12
     },
     {
       "sector": "Technology",
       "count": 4,
-      "avg_score": -62.56,
-      "median_score": -59.66,
-      "avg_score_delta": 14.53,
+      "avg_score": -59.36,
+      "median_score": -59.12,
+      "avg_score_delta": 3.2,
       "breadth": -100.0,
       "bullish": 0,
       "neutral": 0,
@@ -205,350 +146,409 @@
           "ticker": "BUKA",
           "score": -46.25,
           "signal": "Bearish",
-          "score_delta": 23.75
+          "score_delta": 0.0
+        },
+        {
+          "ticker": "GOTO",
+          "score": -57.0,
+          "signal": "Bearish",
+          "score_delta": 5.32
         },
         {
           "ticker": "EMTK",
+          "score": -61.25,
+          "signal": "Bearish",
+          "score_delta": -4.25
+        },
+        {
+          "ticker": "WIRG",
+          "score": -72.95,
+          "signal": "Bearish",
+          "score_delta": 11.74
+        }
+      ],
+      "phase": "Improving",
+      "relative_score": -14.42
+    },
+    {
+      "sector": "Infrastructure",
+      "count": 8,
+      "avg_score": -33.85,
+      "median_score": -62.59,
+      "avg_score_delta": -17.45,
+      "breadth": -50.0,
+      "bullish": 1,
+      "neutral": 2,
+      "bearish": 5,
+      "bullish_pct": 12.5,
+      "bearish_pct": 62.5,
+      "stocks": [
+        {
+          "ticker": "JSMR",
+          "score": 59.71,
+          "signal": "Bullish",
+          "score_delta": -10.24
+        },
+        {
+          "ticker": "TLKM",
+          "score": 35.33,
+          "signal": "Neutral",
+          "score_delta": -20.06
+        },
+        {
+          "ticker": "ISAT",
+          "score": -7.36,
+          "signal": "Neutral",
+          "score_delta": -5.56
+        },
+        {
+          "ticker": "INET",
           "score": -57.0,
           "signal": "Bearish",
           "score_delta": 13.0
         },
         {
-          "ticker": "GOTO",
-          "score": -62.32,
+          "ticker": "TOWR",
+          "score": -68.19,
           "signal": "Bearish",
-          "score_delta": 21.07
-        },
-        {
-          "ticker": "WIRG",
-          "score": -84.69,
-          "signal": "Bearish",
-          "score_delta": 0.31
-        }
-      ],
-      "phase": "Improving",
-      "relative_score": -26.41
-    },
-    {
-      "sector": "Infrastructure",
-      "count": 8,
-      "avg_score": -16.4,
-      "median_score": -25.43,
-      "avg_score_delta": -9.69,
-      "breadth": -25.0,
-      "bullish": 2,
-      "neutral": 2,
-      "bearish": 4,
-      "bullish_pct": 25.0,
-      "bearish_pct": 50.0,
-      "stocks": [
-        {
-          "ticker": "JSMR",
-          "score": 69.95,
-          "signal": "Bullish",
-          "score_delta": -0.05
-        },
-        {
-          "ticker": "TLKM",
-          "score": 55.39,
-          "signal": "Bullish",
-          "score_delta": 10.17
+          "score_delta": -2.28
         },
         {
           "ticker": "EXCL",
-          "score": 6.47,
-          "signal": "Neutral",
-          "score_delta": -7.19
-        },
-        {
-          "ticker": "ISAT",
-          "score": -1.8,
-          "signal": "Neutral",
-          "score_delta": -37.88
+          "score": -68.69,
+          "signal": "Bearish",
+          "score_delta": -75.16
         },
         {
           "ticker": "SSIA",
-          "score": -49.07,
+          "score": -79.63,
           "signal": "Bearish",
-          "score_delta": -14.57
-        },
-        {
-          "ticker": "TOWR",
-          "score": -65.91,
-          "signal": "Bearish",
-          "score_delta": -12.73
-        },
-        {
-          "ticker": "INET",
-          "score": -70.0,
-          "signal": "Bearish",
-          "score_delta": 0.0
+          "score_delta": -30.56
         },
         {
           "ticker": "PGEO",
-          "score": -76.22,
+          "score": -85.0,
           "signal": "Bearish",
-          "score_delta": -15.3
+          "score_delta": -8.78
         }
       ],
       "phase": "Weakening",
-      "relative_score": 19.76
+      "relative_score": 11.09
     },
     {
       "sector": "Healthcare",
       "count": 3,
-      "avg_score": -27.15,
-      "median_score": -19.95,
-      "avg_score_delta": -39.77,
-      "breadth": -33.3,
+      "avg_score": -40.35,
+      "median_score": -54.92,
+      "avg_score_delta": -13.19,
+      "breadth": -66.7,
       "bullish": 0,
-      "neutral": 2,
-      "bearish": 1,
+      "neutral": 1,
+      "bearish": 2,
       "bullish_pct": 0.0,
-      "bearish_pct": 33.3,
+      "bearish_pct": 66.7,
       "stocks": [
         {
           "ticker": "HEAL",
-          "score": -4.47,
+          "score": -7.27,
           "signal": "Neutral",
-          "score_delta": -46.47
+          "score_delta": -2.8
         },
         {
           "ticker": "KLBF",
-          "score": -19.95,
-          "signal": "Neutral",
-          "score_delta": -60.58
+          "score": -54.92,
+          "signal": "Bearish",
+          "score_delta": -34.97
         },
         {
           "ticker": "MIKA",
-          "score": -57.03,
+          "score": -58.85,
           "signal": "Bearish",
-          "score_delta": -12.26
+          "score_delta": -1.82
         }
       ],
       "phase": "Weakening",
-      "relative_score": 9.01
+      "relative_score": 4.59
+    },
+    {
+      "sector": "Property",
+      "count": 7,
+      "avg_score": -41.17,
+      "median_score": -35.0,
+      "avg_score_delta": -1.09,
+      "breadth": -71.4,
+      "bullish": 0,
+      "neutral": 2,
+      "bearish": 5,
+      "bullish_pct": 0.0,
+      "bearish_pct": 71.4,
+      "stocks": [
+        {
+          "ticker": "PWON",
+          "score": -10.84,
+          "signal": "Neutral",
+          "score_delta": -10.8
+        },
+        {
+          "ticker": "CTRA",
+          "score": -20.25,
+          "signal": "Neutral",
+          "score_delta": -0.26
+        },
+        {
+          "ticker": "BSDE",
+          "score": -33.25,
+          "signal": "Bearish",
+          "score_delta": 0.0
+        },
+        {
+          "ticker": "CBDK",
+          "score": -35.0,
+          "signal": "Bearish",
+          "score_delta": -4.25
+        },
+        {
+          "ticker": "SMRA",
+          "score": -41.36,
+          "signal": "Bearish",
+          "score_delta": -0.0
+        },
+        {
+          "ticker": "BKSL",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": 7.68
+        },
+        {
+          "ticker": "KIJA",
+          "score": -77.49,
+          "signal": "Bearish",
+          "score_delta": -0.0
+        }
+      ],
+      "phase": "Weakening",
+      "relative_score": 3.77
     },
     {
       "sector": "Consumer Non-Cyclicals",
       "count": 14,
-      "avg_score": -32.23,
-      "median_score": -44.38,
-      "avg_score_delta": -15.05,
-      "breadth": -57.1,
-      "bullish": 1,
-      "neutral": 4,
-      "bearish": 9,
-      "bullish_pct": 7.1,
-      "bearish_pct": 64.3,
+      "avg_score": -48.7,
+      "median_score": -51.09,
+      "avg_score_delta": -16.47,
+      "breadth": -85.7,
+      "bullish": 0,
+      "neutral": 2,
+      "bearish": 12,
+      "bullish_pct": 0.0,
+      "bearish_pct": 85.7,
       "stocks": [
         {
           "ticker": "CMRY",
-          "score": 50.82,
-          "signal": "Bullish",
-          "score_delta": 18.55
-        },
-        {
-          "ticker": "MYOR",
-          "score": 20.71,
+          "score": 21.64,
           "signal": "Neutral",
-          "score_delta": -14.7
-        },
-        {
-          "ticker": "INDF",
-          "score": 6.36,
-          "signal": "Neutral",
-          "score_delta": -45.41
-        },
-        {
-          "ticker": "JPFA",
-          "score": -26.38,
-          "signal": "Bearish",
-          "score_delta": 15.82
+          "score_delta": -29.18
         },
         {
           "ticker": "PANI",
-          "score": -37.13,
+          "score": -33.25,
           "signal": "Bearish",
-          "score_delta": 19.87
+          "score_delta": 3.88
         },
         {
-          "ticker": "LSIP",
-          "score": -41.54,
-          "signal": "Neutral",
-          "score_delta": -1.72
-        },
-        {
-          "ticker": "GGRM",
+          "ticker": "JPFA",
           "score": -42.0,
-          "signal": "Neutral",
-          "score_delta": -68.03
-        },
-        {
-          "ticker": "DSNG",
-          "score": -46.76,
           "signal": "Bearish",
-          "score_delta": -10.07
-        },
-        {
-          "ticker": "TAPG",
-          "score": -47.52,
-          "signal": "Bearish",
-          "score_delta": -0.87
-        },
-        {
-          "ticker": "ICBP",
-          "score": -49.25,
-          "signal": "Bearish",
-          "score_delta": -51.63
+          "score_delta": -15.62
         },
         {
           "ticker": "AMRT",
-          "score": -52.91,
+          "score": -43.11,
           "signal": "Bearish",
-          "score_delta": -62.71
+          "score_delta": 9.8
+        },
+        {
+          "ticker": "INDF",
+          "score": -43.12,
+          "signal": "Neutral",
+          "score_delta": -49.48
+        },
+        {
+          "ticker": "GGRM",
+          "score": -45.61,
+          "signal": "Bearish",
+          "score_delta": -3.61
+        },
+        {
+          "ticker": "MYOR",
+          "score": -47.32,
+          "signal": "Bearish",
+          "score_delta": -68.03
+        },
+        {
+          "ticker": "ICBP",
+          "score": -54.86,
+          "signal": "Bearish",
+          "score_delta": -5.61
         },
         {
           "ticker": "CPIN",
-          "score": -56.5,
+          "score": -57.0,
           "signal": "Bearish",
-          "score_delta": -6.07
+          "score_delta": -0.5
         },
         {
-          "ticker": "UNVR",
-          "score": -60.0,
+          "ticker": "TAPG",
+          "score": -63.61,
           "signal": "Bearish",
-          "score_delta": -12.4
+          "score_delta": -16.09
+        },
+        {
+          "ticker": "DSNG",
+          "score": -66.38,
+          "signal": "Bearish",
+          "score_delta": -19.62
         },
         {
           "ticker": "ERAA",
-          "score": -69.08,
+          "score": -67.21,
           "signal": "Bearish",
-          "score_delta": 8.72
+          "score_delta": 1.87
+        },
+        {
+          "ticker": "LSIP",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": -28.46
+        },
+        {
+          "ticker": "UNVR",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": -10.0
         }
       ],
-      "phase": "Weakening",
-      "relative_score": 3.93
+      "phase": "Lagging",
+      "relative_score": -3.77
     },
     {
       "sector": "Basic Materials",
       "count": 16,
-      "avg_score": -53.48,
-      "median_score": -60.47,
-      "avg_score_delta": -6.71,
-      "breadth": -81.2,
+      "avg_score": -57.49,
+      "median_score": -63.5,
+      "avg_score_delta": -4.01,
+      "breadth": -75.0,
       "bullish": 0,
-      "neutral": 3,
-      "bearish": 13,
+      "neutral": 4,
+      "bearish": 12,
       "bullish_pct": 0.0,
-      "bearish_pct": 81.2,
+      "bearish_pct": 75.0,
       "stocks": [
         {
-          "ticker": "AMMN",
-          "score": 1.07,
+          "ticker": "NCKL",
+          "score": -19.87,
           "signal": "Neutral",
-          "score_delta": -4.8
+          "score_delta": 42.05
         },
         {
-          "ticker": "MBMA",
-          "score": 0.28,
+          "ticker": "AMMN",
+          "score": -25.0,
           "signal": "Neutral",
-          "score_delta": -12.02
+          "score_delta": -26.07
         },
         {
           "ticker": "EMAS",
-          "score": -19.07,
-          "signal": "Neutral",
-          "score_delta": 25.16
-        },
-        {
-          "ticker": "ARCI",
-          "score": -30.72,
+          "score": -25.99,
           "signal": "Bearish",
-          "score_delta": 3.83
+          "score_delta": -6.92
         },
         {
           "ticker": "BRPT",
-          "score": -47.56,
-          "signal": "Bearish",
-          "score_delta": -3.81
+          "score": -28.75,
+          "signal": "Neutral",
+          "score_delta": 18.81
         },
         {
-          "ticker": "SMGR",
-          "score": -54.96,
-          "signal": "Bearish",
-          "score_delta": -8.18
+          "ticker": "MBMA",
+          "score": -36.29,
+          "signal": "Neutral",
+          "score_delta": -36.57
         },
         {
-          "ticker": "MDKA",
-          "score": -57.05,
+          "ticker": "ARCI",
+          "score": -52.03,
           "signal": "Bearish",
-          "score_delta": -23.85
-        },
-        {
-          "ticker": "TINS",
-          "score": -59.02,
-          "signal": "Bearish",
-          "score_delta": -50.89
-        },
-        {
-          "ticker": "NCKL",
-          "score": -61.92,
-          "signal": "Bearish",
-          "score_delta": -6.43
-        },
-        {
-          "ticker": "INKP",
-          "score": -67.55,
-          "signal": "Bearish",
-          "score_delta": -18.63
+          "score_delta": -21.31
         },
         {
           "ticker": "TPIA",
-          "score": -68.06,
+          "score": -56.27,
           "signal": "Bearish",
-          "score_delta": 10.8
+          "score_delta": 11.79
         },
         {
-          "ticker": "INCO",
-          "score": -70.77,
+          "ticker": "INKP",
+          "score": -57.0,
           "signal": "Bearish",
-          "score_delta": -17.21
+          "score_delta": 10.55
         },
         {
           "ticker": "BRMS",
-          "score": -72.12,
+          "score": -70.0,
           "signal": "Bearish",
-          "score_delta": 12.88
-        },
-        {
-          "ticker": "ANTM",
-          "score": -78.93,
-          "signal": "Bearish",
-          "score_delta": -2.54
+          "score_delta": 2.12
         },
         {
           "ticker": "ESSA",
-          "score": -81.18,
+          "score": -70.0,
           "signal": "Bearish",
-          "score_delta": -3.45
+          "score_delta": 11.18
+        },
+        {
+          "ticker": "INCO",
+          "score": -73.4,
+          "signal": "Bearish",
+          "score_delta": -2.63
         },
         {
           "ticker": "PSAB",
-          "score": -88.14,
+          "score": -76.38,
           "signal": "Bearish",
-          "score_delta": -8.27
+          "score_delta": 11.76
+        },
+        {
+          "ticker": "SMGR",
+          "score": -81.0,
+          "signal": "Bearish",
+          "score_delta": -26.04
+        },
+        {
+          "ticker": "MDKA",
+          "score": -81.66,
+          "signal": "Bearish",
+          "score_delta": -24.61
+        },
+        {
+          "ticker": "ANTM",
+          "score": -82.27,
+          "signal": "Bearish",
+          "score_delta": -3.34
+        },
+        {
+          "ticker": "TINS",
+          "score": -83.94,
+          "signal": "Bearish",
+          "score_delta": -24.92
         }
       ],
       "phase": "Lagging",
-      "relative_score": -17.32
+      "relative_score": -12.55
     },
     {
       "sector": "Energy",
       "count": 23,
-      "avg_score": -60.42,
-      "median_score": -73.74,
-      "avg_score_delta": -6.72,
+      "avg_score": -61.64,
+      "median_score": -70.0,
+      "avg_score_delta": -1.22,
       "breadth": -82.6,
       "bullish": 1,
       "neutral": 2,
@@ -557,153 +557,153 @@
       "bearish_pct": 87.0,
       "stocks": [
         {
-          "ticker": "ITMG",
-          "score": 28.57,
+          "ticker": "RATU",
+          "score": 62.29,
           "signal": "Bullish",
-          "score_delta": 5.94
+          "score_delta": 33.78
         },
         {
-          "ticker": "RATU",
-          "score": 28.51,
+          "ticker": "ITMG",
+          "score": 14.05,
           "signal": "Neutral",
-          "score_delta": 59.91
+          "score_delta": -14.52
         },
         {
           "ticker": "PGAS",
-          "score": -8.54,
+          "score": -43.95,
           "signal": "Neutral",
-          "score_delta": -3.53
-        },
-        {
-          "ticker": "SGER",
-          "score": -33.04,
-          "signal": "Bearish",
-          "score_delta": 8.27
-        },
-        {
-          "ticker": "PTBA",
-          "score": -51.88,
-          "signal": "Bearish",
-          "score_delta": -3.6
-        },
-        {
-          "ticker": "PTRO",
-          "score": -56.54,
-          "signal": "Bearish",
-          "score_delta": 12.66
-        },
-        {
-          "ticker": "AKRA",
-          "score": -60.02,
-          "signal": "Bearish",
-          "score_delta": -14.51
+          "score_delta": -35.41
         },
         {
           "ticker": "AADI",
-          "score": -61.25,
+          "score": -46.25,
           "signal": "Bearish",
-          "score_delta": 0.0
+          "score_delta": 15.0
         },
         {
-          "ticker": "RMKE",
-          "score": -61.29,
+          "ticker": "PTBA",
+          "score": -54.9,
           "signal": "Bearish",
-          "score_delta": -18.81
+          "score_delta": -3.02
+        },
+        {
+          "ticker": "SGER",
+          "score": -55.36,
+          "signal": "Bearish",
+          "score_delta": -22.32
+        },
+        {
+          "ticker": "ADMR",
+          "score": -57.0,
+          "signal": "Bearish",
+          "score_delta": 28.0
+        },
+        {
+          "ticker": "ADRO",
+          "score": -65.34,
+          "signal": "Bearish",
+          "score_delta": 13.01
+        },
+        {
+          "ticker": "BULL",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": 14.97
         },
         {
           "ticker": "CUAN",
           "score": -70.0,
           "signal": "Bearish",
-          "score_delta": -17.22
-        },
-        {
-          "ticker": "HRUM",
-          "score": -71.2,
-          "signal": "Bearish",
-          "score_delta": 2.93
-        },
-        {
-          "ticker": "BUMI",
-          "score": -73.74,
-          "signal": "Bearish",
-          "score_delta": -7.8
-        },
-        {
-          "ticker": "RAJA",
-          "score": -76.71,
-          "signal": "Bearish",
-          "score_delta": -3.37
-        },
-        {
-          "ticker": "ADRO",
-          "score": -78.35,
-          "signal": "Bearish",
-          "score_delta": 2.33
-        },
-        {
-          "ticker": "DEWA",
-          "score": -79.03,
-          "signal": "Bearish",
-          "score_delta": -80.74
-        },
-        {
-          "ticker": "TOBA",
-          "score": -79.47,
-          "signal": "Bearish",
-          "score_delta": -5.32
-        },
-        {
-          "ticker": "ENRG",
-          "score": -80.93,
-          "signal": "Bearish",
-          "score_delta": -31.53
-        },
-        {
-          "ticker": "BIPI",
-          "score": -81.46,
-          "signal": "Bearish",
-          "score_delta": -1.25
-        },
-        {
-          "ticker": "MEDC",
-          "score": -81.62,
-          "signal": "Bearish",
-          "score_delta": 1.09
-        },
-        {
-          "ticker": "BULL",
-          "score": -84.97,
-          "signal": "Bearish",
-          "score_delta": -6.32
-        },
-        {
-          "ticker": "ADMR",
-          "score": -85.0,
-          "signal": "Bearish",
           "score_delta": 0.0
         },
         {
-          "ticker": "ELSA",
-          "score": -85.72,
+          "ticker": "HRUM",
+          "score": -70.0,
           "signal": "Bearish",
-          "score_delta": -11.38
+          "score_delta": 1.2
+        },
+        {
+          "ticker": "PTRO",
+          "score": -70.0,
+          "signal": "Bearish",
+          "score_delta": -13.46
+        },
+        {
+          "ticker": "BUMI",
+          "score": -76.46,
+          "signal": "Bearish",
+          "score_delta": -2.72
+        },
+        {
+          "ticker": "RMKE",
+          "score": -76.77,
+          "signal": "Bearish",
+          "score_delta": -15.48
+        },
+        {
+          "ticker": "DEWA",
+          "score": -77.25,
+          "signal": "Bearish",
+          "score_delta": 1.78
+        },
+        {
+          "ticker": "RAJA",
+          "score": -78.65,
+          "signal": "Bearish",
+          "score_delta": -1.94
+        },
+        {
+          "ticker": "ENRG",
+          "score": -79.81,
+          "signal": "Bearish",
+          "score_delta": 1.12
+        },
+        {
+          "ticker": "TOBA",
+          "score": -80.51,
+          "signal": "Bearish",
+          "score_delta": -1.04
+        },
+        {
+          "ticker": "BIPI",
+          "score": -82.83,
+          "signal": "Bearish",
+          "score_delta": -1.37
+        },
+        {
+          "ticker": "MEDC",
+          "score": -84.28,
+          "signal": "Bearish",
+          "score_delta": -2.66
+        },
+        {
+          "ticker": "ELSA",
+          "score": -84.78,
+          "signal": "Bearish",
+          "score_delta": 0.94
+        },
+        {
+          "ticker": "AKRA",
+          "score": -85.0,
+          "signal": "Bearish",
+          "score_delta": -24.98
         },
         {
           "ticker": "INDY",
-          "score": -85.98,
+          "score": -85.0,
           "signal": "Bearish",
-          "score_delta": -42.23
+          "score_delta": 0.98
         }
       ],
       "phase": "Lagging",
-      "relative_score": -24.27
+      "relative_score": -16.7
     },
     {
       "sector": "Financials",
       "count": 11,
-      "avg_score": -63.1,
-      "median_score": -60.68,
-      "avg_score_delta": -11.52,
+      "avg_score": -68.89,
+      "median_score": -68.01,
+      "avg_score_delta": -5.79,
       "breadth": -100.0,
       "bullish": 0,
       "neutral": 0,
@@ -713,73 +713,73 @@
       "stocks": [
         {
           "ticker": "BBCA",
-          "score": -45.33,
+          "score": -46.34,
           "signal": "Bearish",
-          "score_delta": -33.49
+          "score_delta": -1.01
         },
         {
-          "ticker": "BRIS",
-          "score": -47.93,
+          "ticker": "BBTN",
+          "score": -54.06,
           "signal": "Bearish",
-          "score_delta": -15.66
-        },
-        {
-          "ticker": "BBRI",
-          "score": -51.12,
-          "signal": "Bearish",
-          "score_delta": -15.58
-        },
-        {
-          "ticker": "COIN",
-          "score": -54.64,
-          "signal": "Bearish",
-          "score_delta": -20.44
-        },
-        {
-          "ticker": "BBNI",
-          "score": -60.0,
-          "signal": "Bearish",
-          "score_delta": -6.02
-        },
-        {
-          "ticker": "BMRI",
-          "score": -60.68,
-          "signal": "Bearish",
-          "score_delta": 17.24
+          "score_delta": 12.93
         },
         {
           "ticker": "BFIN",
           "score": -63.64,
           "signal": "Bearish",
-          "score_delta": -28.59
+          "score_delta": 0.0
+        },
+        {
+          "ticker": "BBRI",
+          "score": -67.39,
+          "signal": "Bearish",
+          "score_delta": -16.27
+        },
+        {
+          "ticker": "BMRI",
+          "score": -67.95,
+          "signal": "Bearish",
+          "score_delta": -7.27
         },
         {
           "ticker": "BBYB",
-          "score": -64.93,
+          "score": -68.01,
           "signal": "Bearish",
-          "score_delta": -4.17
+          "score_delta": -3.08
         },
         {
-          "ticker": "BBTN",
-          "score": -66.99,
+          "ticker": "COIN",
+          "score": -70.0,
           "signal": "Bearish",
-          "score_delta": -2.18
+          "score_delta": -15.36
         },
         {
-          "ticker": "PNLF",
-          "score": -84.58,
+          "ticker": "BBNI",
+          "score": -72.75,
           "signal": "Bearish",
-          "score_delta": -2.3
+          "score_delta": -12.75
+        },
+        {
+          "ticker": "BRIS",
+          "score": -80.36,
+          "signal": "Bearish",
+          "score_delta": -32.43
         },
         {
           "ticker": "ARTO",
-          "score": -94.29,
+          "score": -82.31,
           "signal": "Bearish",
-          "score_delta": -15.59
+          "score_delta": 11.98
+        },
+        {
+          "ticker": "PNLF",
+          "score": -85.0,
+          "signal": "Bearish",
+          "score_delta": -0.42
         }
       ],
       "phase": "Lagging",
-      "relative_score": -26.95
+      "relative_score": -23.95
     }
   ]
 }
