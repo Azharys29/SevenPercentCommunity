@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T09:30:18.268053+00:00",
+  "generated": "2027-01-01T09:51:19.705841+00:00",
   "asof": "2026-12-30",
   "universe": "KOMPAS100",
   "sector_count": 10,
@@ -51,7 +51,7 @@
       "count": 8,
       "avg_score": 3.56,
       "median_score": 3.46,
-      "avg_score_delta": 0.0,
+      "avg_score_delta": -0.0,
       "breadth": 12.5,
       "bullish": 2,
       "neutral": 5,
@@ -69,7 +69,7 @@
           "ticker": "JSMR",
           "score": 36.1,
           "signal": "Bullish",
-          "score_delta": 0.02
+          "score_delta": 0.0
         },
         {
           "ticker": "EXCL",
@@ -276,7 +276,7 @@
       "count": 11,
       "avg_score": -19.39,
       "median_score": -41.89,
-      "avg_score_delta": 0.03,
+      "avg_score_delta": -0.0,
       "breadth": -36.4,
       "bullish": 3,
       "neutral": 1,
@@ -294,13 +294,13 @@
           "ticker": "BBRI",
           "score": 57.11,
           "signal": "Bullish",
-          "score_delta": 0.01
+          "score_delta": -0.0
         },
         {
           "ticker": "BMRI",
           "score": 48.23,
           "signal": "Bullish",
-          "score_delta": 0.29
+          "score_delta": 0.0
         },
         {
           "ticker": "PNLF",
@@ -318,7 +318,7 @@
           "ticker": "BBTN",
           "score": -41.89,
           "signal": "Bearish",
-          "score_delta": 0.01
+          "score_delta": -0.0
         },
         {
           "ticker": "BBYB",
@@ -544,7 +544,7 @@
           "ticker": "SCMA",
           "score": -9.33,
           "signal": "Neutral",
-          "score_delta": 0.01
+          "score_delta": -0.0
         },
         {
           "ticker": "BUVA",
@@ -585,7 +585,7 @@
       "count": 4,
       "avg_score": -26.35,
       "median_score": -42.19,
-      "avg_score_delta": 0.0,
+      "avg_score_delta": -0.0,
       "breadth": -50.0,
       "bullish": 0,
       "neutral": 2,
@@ -615,7 +615,7 @@
           "ticker": "BUKA",
           "score": -57.52,
           "signal": "Bearish",
-          "score_delta": 0.02
+          "score_delta": -0.0
         }
       ],
       "phase": "Improving",
@@ -673,7 +673,7 @@
       "count": 16,
       "avg_score": -42.99,
       "median_score": -47.3,
-      "avg_score_delta": -0.01,
+      "avg_score_delta": -0.0,
       "breadth": -68.8,
       "bullish": 1,
       "neutral": 3,
@@ -733,13 +733,13 @@
           "ticker": "NCKL",
           "score": -48.34,
           "signal": "Bearish",
-          "score_delta": -0.01
+          "score_delta": -0.0
         },
         {
           "ticker": "MDKA",
           "score": -57.55,
           "signal": "Bearish",
-          "score_delta": -0.16
+          "score_delta": 0.0
         },
         {
           "ticker": "SMGR",
@@ -763,7 +763,7 @@
           "ticker": "EMAS",
           "score": -79.25,
           "signal": "Bearish",
-          "score_delta": 0.01
+          "score_delta": -0.0
         },
         {
           "ticker": "ARCI",
@@ -778,7 +778,7 @@
           "score_delta": -0.0
         }
       ],
-      "phase": "Lagging",
+      "phase": "Improving",
       "relative_score": -21.59
     }
   ]
