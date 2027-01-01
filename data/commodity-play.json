@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T10:03:29.708773+00:00",
+  "generated": "2027-01-01T16:51:31.289599+00:00",
   "asof": "2027-01-01",
   "source": "Yahoo Finance futures + Bursa Malaysia FCPO + World Bank Pink Sheet + Kemendag",
   "methodology": "Live/near-live futures for Brent and Natural Gas; Bursa Malaysia FCPO in MYR/metric ton for Palm Oil; monthly benchmark data for other commodities. Impact is directional exposure, not a price target.",
